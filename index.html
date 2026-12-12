@@ -2075,7 +2075,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 <main id="main"></main>
 
 <div class="float-island" id="floatIsland">
-  <button class="fi-btn fi-expand-btn" onclick="openRestock(); closeFiIsland();" title="補貨情報站" id="restockFiBtn">
+  <button class="fi-btn fi-expand-btn" onclick="openRestock(); closeFiIsland();" title="補貨情報站" id="restockFiBtn" disabled style="display:none">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
       <line x1="3" y1="6" x2="21" y2="6"/>
@@ -7082,7 +7082,7 @@ function saveRestockItems(items) {
   localStorage.setItem(RESTOCK_KEY, JSON.stringify(items));
 }
 
-function openRestock() {
+function openRestock() { if (document.getElementById('restockFiBtn').disabled) return;
   document.getElementById('sharePage').classList.remove('active');
   document.getElementById('vaultPage').classList.remove('active');
   document.getElementById('simulatorPage').classList.remove('active');
@@ -7219,7 +7219,7 @@ const RESTOCK_SHEET_ID = '1qm4C4Mz6yK-Ogqa7dk4-oJvW2ACMYQyT0VEUaXQZsO8';
 const RESTOCK_SHEET_URL = `https://docs.google.com/spreadsheets/d/${RESTOCK_SHEET_ID}/gviz/tq?tqx=out:csv&sheet=補貨情報`;
 
 // 從 Google Sheets 拉取補貨資料（開啟頁面時呼叫）
-async function fetchRestockFromSheet() {
+async function fetchRestockFromSheet() { if (document.getElementById('restockFiBtn').disabled) return;
   const statusEl = document.getElementById('restockStatusText');
   try {
     if (statusEl) statusEl.textContent = '更新中...';
@@ -7283,7 +7283,7 @@ async function fetchRestockFromSheet() {
 }
 
 // 供監控程式未來透過 localStorage 更新庫存狀態（舊相容）
-function restockUpdateFromMonitor(data) {
+function restockUpdateFromMonitor(data) { if (document.getElementById('restockFiBtn').disabled) return;
   const items = loadRestockItems();
   const idx = items.findIndex(x => x.name === data.name || x.id === data.id);
   if (idx !== -1) {
