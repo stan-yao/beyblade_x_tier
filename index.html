@@ -9,23 +9,27 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="天梯 BeyTier">
 
-<title>Beyblade X Tier｜台灣天梯情報站</title>
+<script src="icons.js" defer></script>
+<script src="discovery.js" defer></script>
+<script src="details.js" defer></script>
+<title>BEYBLADE X 天梯表｜BeyTier</title>
 
 <meta name="description"
-      content="最完整的 Beyblade X 天梯排行、配置推薦與零件分析。">
+      content="戰刃、固鎖、軸心、輔助戰刃天梯排行，整合配置推薦、組合模擬器與玩家收藏管理。">
 
 <meta property="og:type"
       content="website">
 
 <meta property="og:title"
-      content="Beyblade X Tier｜台灣天梯情報站">
+      content="BEYBLADE X 天梯表｜BeyTier">
 
 <meta property="og:description"
-      content="最完整的 Beyblade X 天梯排行、配置推薦與零件分析。">
+      content="戰刃、固鎖、軸心、輔助戰刃天梯排行，整合配置推薦、組合模擬器與玩家收藏管理。">
 
 <meta property="og:image"
-      content="https://stan-yao.github.io/beyblade_x_tier/og.banner.jpg?v=2">
+      content="https://stan-yao.github.io/beyblade_x_tier/og.banner.jpg?v=3082cbccd0b7">
 
+<meta property="og:image:alt" content="BEYBLADE X 天梯表｜BeyTier">
 <meta property="og:image:width"
       content="1200">
 
@@ -36,7 +40,7 @@
       content="https://stan-yao.github.io/beyblade_x_tier/">
 
 <meta property="og:site_name"
-      content="Beyblade X Tier">
+      content="BeyTier">
 
 <meta property="og:locale"
       content="zh_TW">
@@ -45,14 +49,19 @@
       content="summary_large_image">
 
 <meta name="twitter:title"
-      content="Beyblade X Tier｜台灣天梯情報站">
+      content="BEYBLADE X 天梯表｜BeyTier">
 
 <meta name="twitter:description"
-      content="最完整的 Beyblade X 天梯排行、配置推薦與零件分析。">
+      content="戰刃、固鎖、軸心、輔助戰刃天梯排行，整合配置推薦、組合模擬器與玩家收藏管理。">
 
 <meta name="twitter:image"
-      content="https://stan-yao.github.io/beyblade_x_tier/og.banner.jpg?v=2">
+      content="https://stan-yao.github.io/beyblade_x_tier/og.banner.jpg?v=3082cbccd0b7">
 
+<link rel="preload" as="image" href="thumbs/logo.webp">
+<link rel="preload" as="image" href="thumbs/efbc1328eda2b484.webp">
+<link rel="preload" as="image" href="thumbs/0eed354502c806de.webp">
+<link rel="preload" as="image" href="thumbs/17ba7f81b4b1acd6.webp">
+<link rel="preload" as="script" href="thumbs.js">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
@@ -60,7 +69,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="167x167" href="apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="152x152" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<link rel="icon" type="image/webp" href="thumbs/logo.webp">
 <style>
 /* ── Splash 載入畫面：inline 在最前面，瀏覽器一開始 parse 就能畫出來 ── */
 #splashScreen {
@@ -176,53 +185,6 @@ header {
   -webkit-touch-callout: none;
 }
 .feedback-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); }
-
-/* ── 工程師模式 ── */
-body.engineer-mode {
-  outline: 2px solid rgba(255,60,60,0.6);
-  outline-offset: -2px;
-}
-#engineerBar {
-  display: none;
-  position: fixed; top: 0; left: 0; right: 0; z-index: 99996;
-  background: rgba(200,80,0,0.92);
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  padding: 7px 16px calc(7px + env(safe-area-inset-top));
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em;
-  color: #fff; text-align: center;
-  -webkit-transform: translateZ(0);
-  transform: translateZ(0);
-}
-body.engineer-mode #engineerBar { display: block; }
-/* 拖曳中的卡片 */
-.bey-card.dragging { opacity: 0.4; transform: scale(0.95); }
-/* 拖曳目標：tier-cards 區塊 */
-.tier-cards.drag-over {
-  outline: 2px dashed rgba(255,200,0,0.7);
-  outline-offset: 4px;
-  border-radius: 8px;
-  background: rgba(255,200,0,0.04);
-}
-/* 工程師模式下卡片可拖曳提示 */
-body.engineer-mode .bey-card {
-  cursor: grab;
-  outline: 1px solid rgba(255,100,100,0.25);
-}
-body.engineer-mode .bey-card:active { cursor: grabbing; }
-/* 儲存中 toast */
-#tierSaveToast {
-  display: none; position: fixed; bottom: 80px; left: 50%;
-  transform: translateX(-50%);
-  z-index: 99997;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em;
-  background: rgba(14,16,24,0.95); color: #fff;
-  border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 999px; padding: 8px 20px;
-  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
-}
 
 /* ── 回報 Modal ── */
 #feedbackOverlay {
@@ -2010,19 +1972,22 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 #ccBox .cc-msg.ok { background: rgba(122,223,96,0.1); border:1px solid rgba(122,223,96,0.25); color: var(--success); }
 #ccBox .cc-msg.err { background: rgba(255,94,122,0.1); border:1px solid rgba(255,94,122,0.25); color: var(--danger); }
 </style>
+<link rel="stylesheet" href="./v2.css">
+</head>
 <body>
 
 <!-- 版本更新提示 Banner -->
 <div id="updateBanner">
   <div class="ub-inner">
-    <span>🎉 網站有新版本</span>
+    <span>有新版資料</span>
     <button class="ub-btn" onclick="applyUpdate()">立即更新</button>
+    <button class="ub-btn" onclick="document.getElementById('updateBanner').classList.remove('show')">稍後</button>
   </div>
 </div>
 
 <!-- Splash 載入畫面：放在最前面，DOM parse 到這裡就立刻顯示 -->
 <div id="splashScreen">
-  <img src="https://stan-yao.github.io/beyblade_x_tier/apple-touch-icon.png" alt="BeyTier">
+  <img src="thumbs/logo.webp" alt="BeyTier">
   <div class="splash-title">天梯 BeyTier</div>
   <div class="splash-bar"><div class="splash-bar-inner"></div></div>
 </div>
@@ -2030,20 +1995,17 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 <header>
   <div class="header-top">
     <div style="display:flex;align-items:baseline;gap:1rem;flex:1;">
-      <h1 onclick="resetHome(); loadData(true);" style="cursor:pointer;" title="返回首頁並強制同步最新資料">Beyblade X</h1>
+      <h1 onclick="returnToTop()" style="cursor:pointer;" title="返回首頁">Beyblade X</h1>
       <span class="subtitle">
         <span class="st-main">天梯表</span>
-        <span class="st-date" id="updateDateDisplay" onclick="loadData(true)" style="cursor: pointer; display: inline-block; transition: opacity 0.3s;" title="點擊強制同步最新資料庫">載入中...</span>
+        <span class="st-date" id="updateDateDisplay"  style="cursor: pointer; display: inline-block; transition: opacity 0.3s;" title="資料快照">載入中...</span>
       </span>
     </div>
-    <button class="feedback-btn"
-      onclick="handleFeedbackClick()"
-      onmousedown="startEngineerHold(event)"
-      onmouseup="cancelEngineerHold()"
-      onmouseleave="cancelEngineerHold()"
-      ontouchstart="startEngineerHold(event)"
-      ontouchend="cancelEngineerHold()"
-      style="margin-left:auto;">建議與問題回報</button>
+    <div class="fold"><div>
+      <button class="feedback-btn"
+        onclick="handleFeedbackClick()"
+        style="margin-left:auto;">建議與問題回報</button>
+    </div></div>
   </div>
   <div class="controls-container" style="display: inline-flex; flex-direction: column; gap: 8px; margin-bottom: 12px; max-width: 100%;">
     
@@ -2053,26 +2015,74 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
         <button id="clearSearchBtn" onclick="document.getElementById('searchInput').value=''; document.getElementById('clearSearchBtn').style.display='none'; render();" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; display: none; padding: 5px; line-height: 1;">&times;</button>
       </div>
       <div class="cat-tabs" id="catTabs"></div>
-      <div class="buy-filter" id="buyFilter"></div>
+      <div class="fold"><div><div class="buy-filter" id="buyFilter"></div></div></div>
     </div>
     
     <div class="tier-filter" id="tierFilter" style="width: 100%;"></div>
     
   </div>
   
+  <div class="fold"><div>
   <div class="legend">
     <div class="legend-item"><div class="ldot" style="background:#7adf60"></div>推薦購買</div>
     <div class="legend-item"><div class="ldot" style="background:#ffb830"></div>視情況</div>
     <div class="legend-item"><div class="ldot" style="background:#445566"></div>不推薦</div>
   </div>
   <p class="source-note">網站建立 @stan_yao　資料來源 阿土 / 維辰孔丘 / @RENLIgames 等 利用 權重系統 綜合評估</p>
+  </div></div>
 </header>
+<script src="./mobile-header.js" defer></script>
 
-<!-- 工程師模式提示條（放在 header 之後避免 iOS sticky bug） -->
-<div id="engineerBar">⚙ 工程師模式｜拖曳卡片到目標階級區塊以修改｜長按「建議與問題回報」2秒退出</div>
-<div id="tierSaveToast"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <main id="main"></main>
+<script src="thumbs.js"></script>
+<script src="pictures.js"></script>
+<script src="releases.js"></script>
+<script src="recent.js"></script>
+<link rel="stylesheet" href="collection.css">
+<script src="storage.js"></script>
+<script src="collection.js"></script>
+<script src="updates.js"></script>
+<script src="sharing.js"></script>
 
 <div class="float-island" id="floatIsland">
   <button class="fi-btn fi-expand-btn" onclick="openRestock(); closeFiIsland();" title="補貨情報站" id="restockFiBtn" disabled style="display:none">
@@ -2105,7 +2115,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
       <line x1="12" y1="22.08" x2="12" y2="12"/>
     </svg>
   </button>
-  <button class="fi-btn fi-expand-btn" onclick="openScorer()" title="計分器" id="scorerFiBtn">
+  <button class="fi-btn fi-expand-btn" onclick="openScorer();closeFiIsland()" title="計分器" id="scorerFiBtn">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <rect x="3" y="4" width="18" height="16" rx="2"/>
       <line x1="12" y1="4" x2="12" y2="20"/>
@@ -2226,6 +2236,12 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
       </button>
     </div>
 
+    <button id="simShareBtn" class="sim-reset-btn" hidden onclick="simToShare()">帶入組合分享卡</button>
+    <dialog id="simShareRows" class="ctEdit" aria-label="選擇分享卡組別">
+      <strong>帶入組合分享卡</strong>
+      <div></div>
+      <button onclick="this.closest('dialog').close()">取消</button>
+    </dialog>
     <!-- 分數結果 -->
     <div class="sim-score-section" id="simScoreSection">
       <div class="sim-score-total">
@@ -2258,7 +2274,11 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
       <div class="sim-picker-title" id="simPickerTitle">選擇零件</div>
       <button class="sim-picker-close" onclick="simClosePicker()">✕</button>
     </div>
-    <input class="sim-picker-search" id="simPickerSearch" placeholder="搜尋型號或名稱..." oninput="simFilterPicker(this.value)" autocomplete="off">
+    <div class="vault-tabs" id="simSource">
+      <button class="vault-tab active" aria-pressed="true" onclick="simSourceMode(false)">全部零件</button>
+      <button class="vault-tab" aria-pressed="false" onclick="simSourceMode(true)">我的收藏</button>
+    </div>
+    <input class="sim-picker-search" id="simPickerSearch" placeholder="搜尋型號、名稱或配色" oninput="simFilterPicker(this.value)" autocomplete="off">
     <div class="sim-picker-list" id="simPickerList"></div>
   </div>
 </div>
@@ -2347,8 +2367,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 
 <script>
 let DB = [];
-let modalHistory = [];
-let currentModalData = null;
+const detailStack = [];
 let IMG = {};
 let PARTS_IMG = {};
 let PARTS_TIER = {}; // 零件階級：{ 'id_cat': tier }，從零件圖鑑 D 欄讀取
@@ -2361,23 +2380,8 @@ const announcementUrl = sheetUrl + "&sheet=公告";
 // 賽事統計資料：{ [site_blade_id]: [ { ratchet, bit, champion_rate, total_wins }, ... ] }
 let COMBO_STATS = {};
 let COMBO_STATS_FULL = {}; // 未截斷的完整賽事資料，供反向查詢用
-const COMBO_STATS_CACHE_KEY = 'bey_combo_stats_v2';
-const COMBO_STATS_FULL_CACHE_KEY = 'bey_combo_stats_full_v2';
-
-async function loadComboStats() {
+function loadComboStats(text) {
   try {
-    const cached     = localStorage.getItem(COMBO_STATS_CACHE_KEY);
-    const cachedFull = localStorage.getItem(COMBO_STATS_FULL_CACHE_KEY);
-    if (cached && cachedFull) {
-      COMBO_STATS      = JSON.parse(cached);
-      COMBO_STATS_FULL = JSON.parse(cachedFull);
-      return;
-    }
-  } catch(e) {}
-
-  try {
-    const res = await fetch(comboStatsUrl + "&_=" + Date.now());
-    const text = await res.text();
     const rows = parseCSV(text);
     if (!rows || rows.length < 2) return;
 
@@ -2414,8 +2418,6 @@ async function loadComboStats() {
     Object.keys(map).forEach(k => {
       COMBO_STATS[k] = map[k].slice(0, 5); // 截斷版，供戰刃卡片用
     });
-    localStorage.setItem(COMBO_STATS_CACHE_KEY,      JSON.stringify(COMBO_STATS));
-    localStorage.setItem(COMBO_STATS_FULL_CACHE_KEY, JSON.stringify(COMBO_STATS_FULL));
   } catch(e) {
     console.log("賽事資料載入失敗", e);
   }
@@ -2425,19 +2427,6 @@ function extractDateOnly(dateStr) {
   if (!dateStr) return "未知日期 更新";
   const match = dateStr.match(/\d{4}[-/]\d{1,2}[-/]\d{1,2}/);
   return match ? match[0] + " 更新" : dateStr;
-}
-
-async function fetchBothSheets() {
-  const t = new Date().getTime();
-  const [resMain, resParts] = await Promise.all([
-    fetch(sheetUrl + "&_=" + t),
-    fetch(partsSheetUrl + "&_=" + t)
-  ]);
-  const [csvMain, csvParts] = await Promise.all([
-    resMain.text(),
-    resParts.text()
-  ]);
-  return { dataMain: parseCSV(csvMain), dataParts: parseCSV(csvParts) };
 }
 
 function parseCSV(str) {
@@ -2459,400 +2448,8 @@ function parseCSV(str) {
   return arr;
 }
 
-async function loadData(force = false) {
-  const cachedDB = localStorage.getItem('bey_db_v3');
-  const cachedIMG = localStorage.getItem('bey_img_v2');
-  const cachedPartsIMG = localStorage.getItem('bey_parts_img_v2');
-  const cachedPartsTier = localStorage.getItem('bey_parts_tier_v1');
-  const cachedDate = localStorage.getItem('bey_date_v2');
-
-  if (!force && cachedDB && cachedIMG && cachedPartsIMG && cachedPartsTier && cachedDate) {
-      DB = JSON.parse(cachedDB);
-      IMG = JSON.parse(cachedIMG);
-      PARTS_IMG = JSON.parse(cachedPartsIMG);
-      if (cachedPartsTier) PARTS_TIER = JSON.parse(cachedPartsTier);
-      
-      const dateEl = document.getElementById('updateDateDisplay');
-      dateEl.textContent = extractDateOnly(cachedDate);
-      dateEl.style.cursor = "default";
-      dateEl.onclick = null;
-      
-      render(); 
-      backgroundCheck(cachedDate);
-  } else {
-      const msg = force ? "🔄 強制同步最新資料中..." : "⚙️ 初次載入天梯資料中...";
-      document.getElementById("main").innerHTML = `<div style="text-align:center; padding:80px; color:#99ff00; font-weight:bold; font-size:1.0rem;">${msg}</div>`;
-      if (force) {
-          localStorage.removeItem('bey_db_v3');
-          localStorage.removeItem('bey_img_v2');
-          localStorage.removeItem('bey_parts_img_v2');
-          localStorage.removeItem('bey_parts_tier_v1');
-          localStorage.removeItem('bey_date_v2');
-          localStorage.removeItem(COMBO_STATS_CACHE_KEY);
-          localStorage.removeItem(COMBO_STATS_FULL_CACHE_KEY);
-          localStorage.removeItem('bey_combo_stats_v1');
-          localStorage.removeItem('bey_combo_stats_full_v1');
-      }
-      await loadComboStats();
-      await fetchAndProcess();
-  }
-}
-
-async function backgroundCheck(currentCachedDate) {
-  try {
-      const res = await fetch(sheetUrl + "&_=" + new Date().getTime());
-      const csvText = await res.text();
-      const data = parseCSV(csvText);
-      
-      let latestDate = "未知日期 更新";
-      if (data[0] && data[0][14]) {
-          latestDate = data[0][14].trim() + " 更新";
-      }
-      
-      if (latestDate && latestDate !== currentCachedDate) {
-          // 偵測到資料有更新：直接在背景自動抓取最新資料，不需要使用者點擊
-          const fullData = await fetchBothSheets();
-          processData(fullData.dataMain, fullData.dataParts, latestDate);
-          showDataUpdatedToast();
-      }
-  } catch (e) {
-      console.log("背景檢查更新失敗 (可能處於離線狀態)", e);
-  }
-}
-
-// ══════════════ 工程師模式 ══════════════
-const ENGINEER_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbydGtXtIYGRjUhTk6oKmIKo2mC0SiGP6ii1B-nJY7nalSa7XLnEW4bLmySARYiiW3uo/exec';
-let engineerMode = false;
-let engineerHoldTimer = null;
-let engineerDragCard = null;
-let engineerJustToggled = false; // 長按完成旗標，避免同時觸發 click
-
 function handleFeedbackClick() {
-  if (engineerJustToggled) {
-    engineerJustToggled = false;
-    return; // 長按剛完成，不開回報視窗
-  }
   document.getElementById('feedbackOverlay').classList.add('show');
-}
-
-function startEngineerHold(e) {
-  engineerHoldTimer = setTimeout(() => {
-    engineerHoldTimer = null;
-    // 退出時不需要密碼，直接切換
-    if (engineerMode) {
-      engineerJustToggled = true;
-      toggleEngineerMode();
-      return;
-    }
-    // 進入時需要密碼驗證
-    const overlay = document.getElementById('engineerPwOverlay');
-    const input   = document.getElementById('engineerPwInput');
-    const errEl   = document.getElementById('engineerPwError');
-    overlay.style.display = 'flex';
-    errEl.style.display = 'none';
-    input.value = '';
-    setTimeout(() => input.focus(), 100);
-  }, 2000);
-}
-function cancelEngineerHold() {
-  if (engineerHoldTimer) {
-    clearTimeout(engineerHoldTimer);
-    engineerHoldTimer = null;
-  }
-}
-
-function confirmEngineerPw() {
-  const input = document.getElementById('engineerPwInput');
-  const errEl = document.getElementById('engineerPwError');
-  if (input.value === '936899') {
-    document.getElementById('engineerPwOverlay').style.display = 'none';
-    engineerJustToggled = true;
-    toggleEngineerMode();
-  } else {
-    errEl.style.display = 'block';
-    input.value = '';
-    input.focus();
-  }
-}
-
-function cancelEngineerPw() {
-  document.getElementById('engineerPwOverlay').style.display = 'none';
-  document.getElementById('engineerPwInput').value = '';
-  document.getElementById('engineerPwError').style.display = 'none';
-}
-
-function toggleEngineerMode() {
-  engineerMode = !engineerMode;
-  document.body.classList.toggle('engineer-mode', engineerMode);
-
-  if (engineerMode) {
-    // 進入工程師模式：鎖定類別 tab，只保留戰刃/固鎖/軸心
-    const catTabs = document.getElementById('catTabs');
-    if (catTabs) {
-      catTabs.querySelectorAll('button').forEach((btn, i) => {
-        // buildCatTabs 順序是 all/blade/ratchet/bit，index 0=all 鎖住，1-3 保留
-        const isAllowed = i > 0; // blade/ratchet/bit
-        btn.style.opacity = isAllowed ? '1' : '0.3';
-        btn.style.pointerEvents = isAllowed ? 'auto' : 'none';
-      });
-    }
-    // 鎖住購買建議篩選（推薦/視情況/不推薦）
-    const buyFilter = document.getElementById('buyFilter');
-    if (buyFilter) {
-      buyFilter.style.opacity = '0.3';
-      buyFilter.style.pointerEvents = 'none';
-    }
-    // 如果目前是「全部」，切換到戰刃
-    if (activeCategory === 'all') {
-      activeCategory = 'blade';
-      buildCatTabs();
-      buildTierFilter();
-      render();
-    }
-    // render() 完成後才綁拖曳事件（render 是同步的）
-    setupDragDrop();
-    showTierToast('⚙ 工程師模式已開啟');
-  } else {
-    // 退出工程師模式
-    const catTabs = document.getElementById('catTabs');
-    if (catTabs) {
-      catTabs.querySelectorAll('button').forEach(btn => {
-        btn.style.opacity = '';
-        btn.style.pointerEvents = '';
-      });
-    }
-    const buyFilter = document.getElementById('buyFilter');
-    if (buyFilter) {
-      buyFilter.style.opacity = '';
-      buyFilter.style.pointerEvents = '';
-    }
-    removeDragDrop();
-    showTierToast('工程師模式已關閉');
-  }
-}
-
-function setupDragDrop() {
-  // 讓所有 bey-card 可拖曳（mouse + touch）
-  document.querySelectorAll('.bey-card').forEach(card => {
-    card.setAttribute('draggable', 'true');
-    card.addEventListener('dragstart', onCardDragStart);
-    card.addEventListener('dragend', onCardDragEnd);
-    setupTouchDrag(card);
-  });
-  // 讓所有 tier-cards 區塊成為放置目標
-  document.querySelectorAll('.tier-cards').forEach(zone => {
-    zone.addEventListener('dragover', onZoneDragOver);
-    zone.addEventListener('dragleave', onZoneDragLeave);
-    zone.addEventListener('drop', onZoneDrop);
-  });
-  // 自動滾動監聽
-  document.addEventListener('dragover', onDragOverAutoScroll);
-  document.addEventListener('dragend', stopAutoScroll);
-}
-
-function removeDragDrop() {
-  document.querySelectorAll('.bey-card').forEach(card => {
-    card.removeAttribute('draggable');
-    card.removeEventListener('dragstart', onCardDragStart);
-    card.removeEventListener('dragend', onCardDragEnd);
-    card.removeEventListener('touchstart', onTouchDragStart);
-    card.removeEventListener('touchmove', onTouchDragMove);
-    card.removeEventListener('touchend', onTouchDragEnd);
-  });
-  document.querySelectorAll('.tier-cards').forEach(zone => {
-    zone.removeEventListener('dragover', onZoneDragOver);
-    zone.removeEventListener('dragleave', onZoneDragLeave);
-    zone.removeEventListener('drop', onZoneDrop);
-    zone.classList.remove('drag-over');
-  });
-  document.removeEventListener('dragover', onDragOverAutoScroll);
-  document.removeEventListener('dragend', stopAutoScroll);
-  stopAutoScroll();
-}
-
-function onCardDragStart(e) {
-  engineerDragCard = this;
-  this.classList.add('dragging');
-  e.dataTransfer.effectAllowed = 'move';
-  // 存入卡片的 id 和 cat
-  const id = this.dataset.id;
-  const cat = this.dataset.cat;
-  e.dataTransfer.setData('text/plain', JSON.stringify({ id, cat }));
-}
-function onCardDragEnd(e) {
-  this.classList.remove('dragging');
-  engineerDragCard = null;
-}
-function onZoneDragOver(e) {
-  e.preventDefault();
-  e.dataTransfer.dropEffect = 'move';
-  this.classList.add('drag-over');
-}
-function onZoneDragLeave(e) {
-  this.classList.remove('drag-over');
-}
-async function onZoneDrop(e) {
-  e.preventDefault();
-  this.classList.remove('drag-over');
-
-  let payload;
-  try { payload = JSON.parse(e.dataTransfer.getData('text/plain')); }
-  catch { return; }
-
-  const { id, cat } = payload;
-  const tierSection = this.closest('.tier-section');
-  const tierLabel = tierSection?.querySelector('.tier-label');
-  const newTier = tierLabel?.textContent?.trim();
-
-  if (!id || !cat || !newTier) return;
-
-  // 立即更新本地 DB 並重新渲染（不等 API）
-  applyTierLocally(id, cat, newTier);
-  showTierToast(`✓ ${id} → ${newTier}（同步中）`);
-
-  // 背景同步到 Google Sheet
-  syncTierToSheet(id, cat, newTier);
-}
-
-function applyTierLocally(id, cat, newTier) {
-  const entry = DB.find(x => x.id === id && x.cat === cat);
-  if (entry) {
-    entry.tier = newTier;
-    if (['ratchet','bit','assist'].includes(cat)) entry.buy = getBuyRec(newTier);
-    if (cat === 'ratchet' || cat === 'bit') {
-      PARTS_TIER[`${id}_${cat}`] = newTier;
-      DB.filter(x => x.cat === 'blade').forEach(b => {
-        if (cat === 'ratchet' && b.ratchet === id) b.ratchetTier = newTier;
-        if (cat === 'bit'     && b.bit     === id) b.bitTier     = newTier;
-      });
-    }
-  }
-  render();
-}
-
-async function syncTierToSheet(id, cat, newTier) {
-  try {
-    const res = await fetch(ENGINEER_APPS_SCRIPT_URL, {
-      method: 'POST',
-      body: JSON.stringify({ action: 'updateTier', id, cat, tier: newTier })
-    });
-    const data = await res.json();
-    if (data.ok) {
-      showTierToast(`✓ ${id} → ${newTier}`);
-    } else {
-      showTierToast(`❌ 同步失敗：${data.error}`);
-    }
-  } catch {
-    showTierToast(`❌ 網路錯誤，請重試`);
-  }
-}
-
-// ── 問題 1：拖曳時自動滾動 ──
-let autoScrollTimer = null;
-function onDragOverAutoScroll(e) {
-  const threshold = 80; // 距離頂部/底部多少 px 開始滾動
-  const speed = 8;
-  const y = e.clientY;
-  const h = window.innerHeight;
-  clearInterval(autoScrollTimer);
-  if (y < threshold) {
-    autoScrollTimer = setInterval(() => window.scrollBy(0, -speed), 16);
-  } else if (y > h - threshold) {
-    autoScrollTimer = setInterval(() => window.scrollBy(0, speed), 16);
-  }
-}
-function stopAutoScroll() {
-  clearInterval(autoScrollTimer);
-  autoScrollTimer = null;
-}
-
-// ── 問題 2：手機 touch 拖曳 ──
-let touchDragData = null; // { id, cat, ghost, startX, startY }
-
-function setupTouchDrag(card) {
-  card.addEventListener('touchstart', onTouchDragStart, { passive: false });
-  card.addEventListener('touchmove', onTouchDragMove, { passive: false });
-  card.addEventListener('touchend', onTouchDragEnd, { passive: false });
-}
-
-function onTouchDragStart(e) {
-  if (!engineerMode) return;
-  e.preventDefault();
-  const touch = e.touches[0];
-  const id = this.dataset.id;
-  const cat = this.dataset.cat;
-
-  // 建立拖曳分身
-  const ghost = this.cloneNode(true);
-  ghost.style.cssText = `
-    position:fixed; z-index:99999; pointer-events:none;
-    opacity:0.75; transform:scale(1.05);
-    left:${touch.clientX - 40}px; top:${touch.clientY - 40}px;
-    width:${this.offsetWidth}px;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
-  `;
-  document.body.appendChild(ghost);
-  this.style.opacity = '0.3';
-
-  touchDragData = { id, cat, ghost, sourceCard: this };
-}
-
-function onTouchDragMove(e) {
-  if (!touchDragData) return;
-  e.preventDefault();
-  const touch = e.touches[0];
-  touchDragData.ghost.style.left = `${touch.clientX - 40}px`;
-  touchDragData.ghost.style.top  = `${touch.clientY - 40}px`;
-
-  // 自動滾動
-  const threshold = 80, speed = 8, h = window.innerHeight;
-  clearInterval(autoScrollTimer);
-  if (touch.clientY < threshold) {
-    autoScrollTimer = setInterval(() => window.scrollBy(0, -speed), 16);
-  } else if (touch.clientY > h - threshold) {
-    autoScrollTimer = setInterval(() => window.scrollBy(0, speed), 16);
-  } else {
-    stopAutoScroll();
-  }
-
-  // 高亮目標區塊
-  document.querySelectorAll('.tier-cards').forEach(z => z.classList.remove('drag-over'));
-  const el = document.elementFromPoint(touch.clientX, touch.clientY);
-  el?.closest('.tier-cards')?.classList.add('drag-over');
-}
-
-function onTouchDragEnd(e) {
-  if (!touchDragData) return;
-  e.preventDefault();
-  stopAutoScroll();
-
-  const touch = e.changedTouches[0];
-  touchDragData.ghost.remove();
-  touchDragData.sourceCard.style.opacity = '';
-  document.querySelectorAll('.tier-cards').forEach(z => z.classList.remove('drag-over'));
-
-  // 找落點
-  const el = document.elementFromPoint(touch.clientX, touch.clientY);
-  const zone = el?.closest('.tier-cards');
-  if (zone) {
-    const tierSection = zone.closest('.tier-section');
-    const newTier = tierSection?.querySelector('.tier-label')?.textContent?.trim();
-    if (newTier && touchDragData.id && touchDragData.cat) {
-      applyTierLocally(touchDragData.id, touchDragData.cat, newTier);
-      showTierToast(`✓ ${touchDragData.id} → ${newTier}（同步中）`);
-      syncTierToSheet(touchDragData.id, touchDragData.cat, newTier);
-    }
-  }
-
-  touchDragData = null;
-}
-
-function showTierToast(msg, duration = 2500) {
-  const el = document.getElementById('tierSaveToast');
-  el.textContent = msg;
-  el.style.display = 'block';
-  clearTimeout(el._timer);
-  el._timer = setTimeout(() => { el.style.display = 'none'; }, duration);
 }
 
 function showInventoryToast(msg = '零件已加入倉庫', duration = 2200) {
@@ -2893,63 +2490,6 @@ function showInventoryToast(msg = '零件已加入倉庫', duration = 2200) {
     toast.style.transform = 'translateX(-50%) translateY(-18px)';
     setTimeout(() => toast.remove(), 320);
   }, duration);
-}
-
-function showDataUpdatedToast() {
-  const existing = document.getElementById('dataUpdatedToast');
-  if (existing) existing.remove();
-
-  const toast = document.createElement('div');
-  toast.id = 'dataUpdatedToast';
-  toast.innerHTML = `
-    <span style="font-size:1rem;">✓</span>
-    <span>天梯資料已自動更新</span>
-  `;
-  toast.style.cssText = `
-    position: fixed; top: calc(16px + env(safe-area-inset-top)); left: 50%;
-    transform: translateX(-50%) translateY(-20px);
-    z-index: 99998;
-    display: flex; align-items: center; gap: 8px;
-    padding: 10px 18px;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.08);
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255,255,255,0.14);
-    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.85rem; font-weight: 600; letter-spacing: 0.02em;
-    color: var(--accent);
-    opacity: 0;
-    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22,1,0.36,1);
-    pointer-events: none;
-  `;
-  document.body.appendChild(toast);
-
-  requestAnimationFrame(() => {
-    toast.style.opacity = '1';
-    toast.style.transform = 'translateX(-50%) translateY(0)';
-  });
-
-  setTimeout(() => {
-    toast.style.opacity = '0';
-    toast.style.transform = 'translateX(-50%) translateY(-20px)';
-    setTimeout(() => toast.remove(), 400);
-  }, 3000);
-}
-
-async function fetchAndProcess() {
-  try {
-      const fullData = await fetchBothSheets();
-      
-      let latestDate = "未知日期 更新";
-      if (fullData.dataMain[0] && fullData.dataMain[0][14]) {
-          latestDate = fullData.dataMain[0][14].trim() + " 更新";
-      }
-      
-      processData(fullData.dataMain, fullData.dataParts, latestDate);
-  } catch (e) {
-      document.getElementById("main").innerHTML = `<div style="text-align:center; padding:50px; color:#ff4d4d; font-weight:bold;">❌ 讀取資料失敗<br><span style="font-size:0.9rem;color:var(--muted); font-weight:normal;">請確認網路連線。</span></div>`;
-  }
 }
 
 function processData(dataMain, dataParts, latestDate) {
@@ -3070,12 +2610,6 @@ function processData(dataMain, dataParts, latestDate) {
 
   Object.values(partAggregator).forEach(p => DB.push(p));
 
-  localStorage.removeItem('bey_db_v2');
-  localStorage.setItem('bey_db_v3', JSON.stringify(DB));
-  localStorage.setItem('bey_img_v2', JSON.stringify(IMG));
-  localStorage.setItem('bey_parts_img_v2', JSON.stringify(PARTS_IMG));
-  localStorage.setItem('bey_parts_tier_v1', JSON.stringify(PARTS_TIER));
-  localStorage.setItem('bey_date_v2', latestDate);
   
   const dateEl = document.getElementById("updateDateDisplay");
   dateEl.textContent = extractDateOnly(latestDate);
@@ -3128,15 +2662,15 @@ const TIER_COLORS = {
   "A+":"#c8e840","A":"#7adf60",
   "B+":"#40d4c0","B":"#38b0f0",
   "C+":"#8870ff","C":"#b060e0",
-  "D+":"#cc5566","D":"#886688",
-  "E+":"#556677","E":"#445566"
-, "-":"#555"};
+  "D+":"#cc5566","D":"#dfa9e8",
+  "E+":"#aabcd1","E":"#bbc6d7"
+, "-":"#bac3d6"};
 
 const TYPE_LABELS = {attack:"攻擊",stamina:"耐久",defense:"防禦",balance:"均衡",special:"特殊",ratchet:"固鎖",bit:"軸心"};
 const TYPE_CLASSES = {attack:"tp-attack",stamina:"tp-stamina",defense:"tp-defense",balance:"tp-balance",special:"tp-special",ratchet:"tp-ratchet",bit:"tp-bit"};
 const BUY_LABELS = {yes:"✅ 推薦購買",maybe:"⚠️ 視情況",no:"❌ 不推薦",unrated:"購買建議：-"};
 const BUY_DESCS  = {yes:"競技表現優秀，值得投資",maybe:"有一定實用性，視預算考慮",no:"競技環境中表現偏弱，建議跳過",unrated:""};
-const CAT_LABELS = {all:"全部 All",blade:"戰刃 Blade",ratchet:"固鎖 Ratchet",bit:"軸心 Bit"};
+const CAT_LABELS = {all:"全部 All",blade:"戰刃 Blade",ratchet:"固鎖 Ratchet",bit:"軸心 Bit",assist:"輔助 Assist"};
 
 let activeCategory = "all";
 let activeTier = "all";
@@ -3155,6 +2689,7 @@ function matchSearch(d, q) {
     || d.id.toLowerCase().includes(q.toLowerCase())
     || d.name.toLowerCase().includes(q.toLowerCase())
     || (d.ratchet && norm(d.ratchet).includes(nq))
+    || (d.assistBlade && norm("輔助"+d.assistBlade).includes(nq))
     || (d.bit && norm(d.bit).includes(nq))
     || (d.comboText && norm(d.comboText).includes(nq))
     || (d.noteText && norm(d.noteText).includes(nq));
@@ -3182,10 +2717,13 @@ function getImgUrl(d) {
 function buildCatTabs() {
   const el = document.getElementById("catTabs");
   el.innerHTML = "";
-  ["all","blade","ratchet","bit"].forEach(cat => {
+  ["all","blade","ratchet","bit","assist"].forEach(cat => {
     const btn = document.createElement("button");
     btn.className = "cat-tab" + (cat===activeCategory?" active":"");
-    btn.textContent = CAT_LABELS[cat];
+    const [zh, en] = CAT_LABELS[cat].split(" ");
+    const english = document.createElement("span");
+    english.textContent = en;
+    btn.append(zh + " ", english);
     btn.onclick = () => {
       activeCategory = cat; activeTier = "all";
       document.querySelectorAll(".cat-tab").forEach(b=>b.classList.remove("active"));
@@ -3243,8 +2781,32 @@ function buildBuyFilter() {
   });
 }
 
+let topScroll;
+function returnToTop() {
+  topScroll?.abort();
+  if (scrollY <= 0 || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.scrollTo(0, 0);
+    resetHome();
+    return;
+  }
+  // Keep the current cards in place until the scroll reaches the top.
+  const controller = topScroll = new AbortController();
+  const options = { signal: controller.signal, passive: true };
+  const cancel = () => controller.abort();
+  for (const event of ['pointerdown','touchstart','wheel','keydown','scrollend']) {
+    window.addEventListener(event, cancel, options);
+  }
+  window.addEventListener('scroll', () => {
+    if (scrollY > 0) return;
+    cancel();
+    resetHome();
+  }, options);
+  window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+}
+
 function resetHome() {
   document.getElementById("searchInput").value = "";
+  document.getElementById("clearSearchBtn").style.display = "none";
   activeCategory = "all";
   activeTier = "all";
   activeBuy = "all";
@@ -3255,11 +2817,12 @@ function resetHome() {
 }
 
 function render() {
+  pictureQueue.reset();
   const q = document.getElementById("searchInput").value.trim();
   const tiers = tiersFor(activeCategory);
 
   const filtered = DB.filter(d =>
-    (activeCategory==="all" || d.cat===activeCategory || (activeCategory==="blade" && d.cat==="assist")) &&
+    (activeCategory==="all" || d.cat===activeCategory) &&
     matchSearch(d,q) &&
     (activeTier==="all" || d.tier===activeTier) &&
     (activeBuy==="all"  || d.buy===activeBuy)
@@ -3272,11 +2835,26 @@ function render() {
     main.innerHTML = `<div class="empty">找不到符合的零件</div>`; return;
   }
 
-  const byTier = {};
-  tiers.forEach(t => { byTier[t] = filtered.filter(d=>d.tier===t); });
+  const model = norm(q);
+  const exact = [], rest = [];
+  for (const item of filtered) {
+    (model && norm(item.id) === model ? exact : rest).push(item);
+  }
+  const groups = exact.length ? [exact, rest] : [rest];
+  let imageIndex = 0;
+  groups.forEach((group,i)=>{
+    if(!group.length) return;
+    if(exact.length){
+      const title=document.createElement('h2');
+      title.textContent=(i?'相關結果':'型號完全符合')+' · '+group.length;
+      main.appendChild(title);
+    }
+    tiers.forEach(tier=>{
+    const items=group.filter(d=>d.tier===tier);
 
-  tiers.forEach(tier => {
-    const items = byTier[tier];
+
+
+
     if (!items || !items.length) return;
     const color = TIER_COLORS[tier]||"#666";
 
@@ -3313,27 +2891,49 @@ function render() {
     items.forEach(d => {
       const card = document.createElement("div");
       card.className = "bey-card";
+      card.dataset.recentIndex = DB.indexOf(d);
       card.dataset.id = d.id;
+      card.tabIndex=0; card.setAttribute("role","button");
+      card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click()}};
       card.dataset.cat = d.cat;
       const imgUrl = getImgUrl(d);
 
       let displayName = d.name;
       let displaySub = (d.cat === "blade") ? d.id : (d.cat === "ratchet" ? "固鎖 Ratchet" : d.cat === "bit" ? "軸心 Bit" : "輔助戰刃");
 
-      const imgHtml = imgUrl
-        ? `<img class="card-img" src="${imgUrl}" alt="${d.name}" loading="lazy"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-           <div class="card-img-ph" style="display:none">${displayName}</div>`
-        : `<div class="card-img-ph">${displayName}</div>`;
-
       card.innerHTML = `
         <div class="buy-dot ${d.buy}"></div>
-        ${imgHtml}
+        ${recentMark(d)}
+        <div class="card-img-ph">${displayName}</div>
         <div class="card-name">${displayName}</div>
         <div class="card-sub">${displaySub}</div>
         <span class="type-pill ${d.cat === 'assist' ? 'tp-assist' : TYPE_CLASSES[d.type]}">${d.cat === 'assist' ? '輔助戰刃' : TYPE_LABELS[d.type]}</span>
       `;
-      card.onclick = () => { modalHistory = []; openModal(d); };
+      if (imgUrl) {
+        const thumbnail = typeof thumbnails !== 'undefined' && thumbnails[imgUrl];
+        const img = new Image(66, 66);
+        img.className = 'card-img';
+        img.alt = d.name;
+        img.decoding = 'async';
+        const placeholder = card.querySelector('.card-img-ph');
+        placeholder.style.display = 'none';
+        let fallback = thumbnail && imgUrl;
+        img.onerror = () => {
+          if (fallback) {
+            fallback = null;
+            img.src = imgUrl;
+          } else {
+            img.remove();
+            placeholder.style.display = 'flex';
+          }
+        };
+        placeholder.before(img);
+        pictureQueue.load(img, thumbnail || imgUrl, imageIndex++);
+      }
+      card.onclick = () => {
+        rememberSearch(document.getElementById('searchInput').value);
+        openModal(d);
+      };
       cards.appendChild(card);
     });
 
@@ -3341,8 +2941,7 @@ function render() {
     sec.appendChild(cards);
     main.appendChild(sec);
   });
-  // 工程師模式下每次重新渲染都要重綁拖曳事件
-  if (engineerMode) setupDragDrop();
+  });
 }
 
 function linkifyParts(text) {
@@ -3454,16 +3053,16 @@ function openPartComboSearch(partCat, partId) {
   const partName  = partEntry?.name || partId;
   const partImg   = partEntry ? getImgUrl(partEntry) : '';
   const partImgHtml = partImg
-    ? `<img src="${partImg}" style="width:72px;height:72px;object-fit:contain;border-radius:12px;margin:0 auto 10px;display:block;">`
+    ? `<img ${previewAttrs(partImg, true)} style="width:72px;height:72px;object-fit:contain;border-radius:12px;margin:0 auto 10px;display:block;">`
     : `<div style="width:72px;height:72px;border-radius:12px;margin:0 auto 10px;"></div>`;
 
   function renderBladeRow(blade, extraHtml) {
     const img = getImgUrl(blade);
-    const imgHtml = img ? `<img src="${img}" style="width:36px;height:36px;object-fit:contain;border-radius:6px;background:#0d0d14;flex-shrink:0;">` : `<div style="width:36px;height:36px;border-radius:6px;background:#151520;flex-shrink:0;"></div>`;
+    const imgHtml = img ? `<img ${previewAttrs(img)} style="width:36px;height:36px;object-fit:contain;border-radius:6px;background:#0d0d14;flex-shrink:0;">` : `<div style="width:36px;height:36px;border-radius:6px;background:#151520;flex-shrink:0;"></div>`;
     return `<div style="display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06);">
-      <div onclick='modalHistory.push(currentModalData); openModal(DB.find(x=>x.id==="${blade.id}"&&x.cat==="blade"))' style="cursor:pointer;">${imgHtml}</div>
+      <div onclick='openModal(DB.find(x=>x.id==="${blade.id}"&&x.cat==="blade"))' style="cursor:pointer;">${imgHtml}</div>
       <div style="flex:1;min-width:0;">
-        <div style="font-size:0.8rem;font-weight:700;color:var(--text);cursor:pointer;" onclick='modalHistory.push(currentModalData); openModal(DB.find(x=>x.id==="${blade.id}"&&x.cat==="blade"))'>${blade.name} <span style="font-size:0.65rem;opacity:0.5;">${blade.id}</span></div>
+        <div style="font-size:0.8rem;font-weight:700;color:var(--text);cursor:pointer;" onclick='openModal(DB.find(x=>x.id==="${blade.id}"&&x.cat==="blade"))'>${blade.name} <span style="font-size:0.65rem;opacity:0.5;">${blade.id}</span></div>
         <div style="font-size:0.75rem;color:var(--muted);margin-top:3px;line-height:1.5;">${extraHtml}</div>
       </div>
     </div>`;
@@ -3511,11 +3110,11 @@ function openPartComboSearch(partCat, partId) {
   }
 
   // 開啟 Modal
-  const overlay = document.createElement('div');
+  const overlay = document.createElement('dialog');
   overlay.className = 'modal-overlay';
   overlay.innerHTML = `
     <div class="modal-box">
-      ${modalHistory.length > 0 ? `<button class="modal-back" onclick="goBackModal()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>` : ''}
+      ${detailStack.length > 0 ? `<button class="modal-back" onclick="goBackModal()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>` : ''}
       <button class="modal-close" onclick="closeModal()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
       <div style="text-align:center;margin-bottom:1.2rem;">
         ${partImgHtml}
@@ -3530,18 +3129,16 @@ function openPartComboSearch(partCat, partId) {
           };">熱門度 ${popularity}%</span>
         </div>
       </div>
-      <div style="max-height:55vh;overflow-y:auto;padding-right:4px;">
+      <div class="combo-list">
         ${sectionsHtml}
       </div>
     </div>`;
   overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
-  document.body.appendChild(overlay);
-  currentModalData = { type: 'partComboSearch', partCat, partId };
+  showDetail(overlay, partId + ' · 應用組合');
 }
 
 function openModal(d, fromBladeId) {
-  document.querySelector(".modal-overlay")?.remove();
-  currentModalData = d;
+  if (!d) return;
   const color = TIER_COLORS[d.tier]||"#888";
 
   // 如果是從戰刃卡片點過來，嘗試找對應顏色版本的圖片
@@ -3552,10 +3149,7 @@ function openModal(d, fromBladeId) {
     if (matched && matched.img) imgUrl = matched.img;
   }
   
-  const imgHtml = imgUrl
-    ? `<div class="modal-img-wrap"><img class="modal-img" src="${imgUrl}" alt="${d.name}"
-         onerror="this.closest('.modal-img-wrap').innerHTML='<div class=modal-img-ph>${d.name}</div>'"></div>`
-    : `<div class="modal-img-wrap"><div class="modal-img-ph">${d.name}</div></div>`;
+  const imgHtml = '<div class="modal-img-wrap"></div>';
 
   let detailsHtml = "";
   let sourceRowHtml = "";
@@ -3567,24 +3161,19 @@ function openModal(d, fromBladeId) {
       }
       
       if (d.ratchet || d.bit || d.assistBlade) {
-        const rTarget = DB.find(x => x.cat === 'ratchet' && x.id === d.ratchet);
-        const bTarget = DB.find(x => x.cat === 'bit' && x.id === d.bit);
-        const aTarget = DB.find(x => x.cat === 'assist' && x.id === "輔助" + d.assistBlade);
-        
-        const rClick = rTarget ? `onclick='modalHistory.push(currentModalData); openModal(DB.find(x=>x.id==="${d.ratchet}"&&x.cat==="ratchet"),"${d.id}")'` : '';
-        const bClick = bTarget ? `onclick='modalHistory.push(currentModalData); openModal(DB.find(x=>x.id==="${d.bit}"&&x.cat==="bit"),"${d.id}")'` : '';
-        const aClick = aTarget ? `onclick='modalHistory.push(currentModalData); openModal(DB.find(x=>x.id==="輔助${d.assistBlade}"&&x.cat==="assist"),"${d.id}")'` : '';
-
-        detailsHtml += `
-          <div style="margin-top:1rem; padding-top:0.8rem; border-top:1px solid var(--border); text-align:left;">
-            <div style="display: flex; align-items: center; font-size: 0.85rem; color: var(--accent); margin-bottom: 6px; font-weight:700;"><div style="width: 2px; height: 14px; background: var(--accent); border-radius: 1px; margin-right: 6px;"></div>原裝配置 <span style="font-weight: 300; opacity: 0.6; font-size: 0.75rem; margin-left: 5px;">(點擊查看)</span>：</div>
-            <div style="font-size: 0.85rem; line-height: 1.6; color: var(--text);">
-              ${d.assistBlade ? `輔助戰刃：<span class="clickable-part" ${aClick}>輔助${d.assistBlade}</span>${d.assistTier ? ` (${d.assistTier}級)` : ''}<br>` : ''}
-              ${d.ratchet ? `固鎖：<span class="clickable-part" ${rClick}>${d.ratchet}</span>${d.ratchetTier ? ` (${d.ratchetTier}級)` : ''}<br>` : ''}
-              ${d.bit ? `軸心：<span class="clickable-part" ${bClick}>${d.bit}</span>${d.bitTier ? ` (${d.bitTier}級)` : ''}` : ''}
-            </div>
-          </div>
-        `;
+        const stockParts = [
+          ['assist', '輔助戰刃', d.assistBlade && '輔助' + d.assistBlade, d.assistTier],
+          ['ratchet', '固鎖', d.ratchet, d.ratchetTier],
+          ['bit', '軸心', d.bit, d.bitTier]
+        ].filter(([, , id]) => id);
+        detailsHtml += `<section class="stock-parts"><h3>原裝配置</h3>${stockParts.map(([cat,label,id,tier]) => {
+          const part = DB.find(x => x.cat === cat && x.id === id);
+          const grade = part?.tier || tier || '-';
+          return `<button class="stock-row" data-cat="${cat}" data-id="${id}" ${part ? '' : 'disabled'}>
+            <span>${label}</span><strong>${id}</strong>
+            <b style="color:${TIER_COLORS[grade] || 'inherit'}">${grade}</b>
+            <span aria-hidden="true">${part ? '›' : ''}</span></button>`;
+        }).join('')}</section>`;
       }
       
       // 手動備註 + 海巡配置 + 賽事數據合併顯示
@@ -3643,8 +3232,8 @@ function openModal(d, fromBladeId) {
             const pct = s.championRate ? (s.championRate * 100).toFixed(1) : "0.0";
             const rData = DB.find(x => x.id === s.ratchet && x.cat === 'ratchet');
             const bData = DB.find(x => x.id === s.bit     && x.cat === 'bit');
-            const rClick = rData ? `onclick="modalHistory.push(currentModalData);openModal(DB.find(x=>x.id==='${s.ratchet}'&&x.cat==='ratchet'))" style="cursor:pointer;"` : '';
-            const bClick = bData ? `onclick="modalHistory.push(currentModalData);openModal(DB.find(x=>x.id==='${s.bit}'&&x.cat==='bit'))" style="cursor:pointer;"` : '';
+            const rClick = rData ? `onclick="openModal(DB.find(x=>x.id==='${s.ratchet}'&&x.cat==='ratchet'))" style="cursor:pointer;"` : '';
+            const bClick = bData ? `onclick="openModal(DB.find(x=>x.id==='${s.bit}'&&x.cat==='bit'))" style="cursor:pointer;"` : '';
             suggestedContent += `<div style="display:flex;align-items:center;justify-content:space-between;padding:5px 8px;margin-bottom:3px;border-radius:7px;background:rgba(255,255,255,0.04);">
               <span style="font-size:0.83rem;font-weight:700;color:var(--text);">
                 <span class="part-link" ${rClick}>${s.ratchet}</span>
@@ -3659,7 +3248,7 @@ function openModal(d, fromBladeId) {
 
         detailsHtml += `
           <div style="margin-top:1rem; padding-top:0.8rem; border-top:1px solid var(--border); text-align:left;">
-            <div style="display: flex; align-items: center; font-size: 0.85rem; color: var(--accent); margin-bottom: 6px; font-weight:700;"><div style="width: 2px; height: 14px; background: var(--accent); border-radius: 1px; margin-right: 6px;"></div>建議配置 <span style="font-weight: 300; opacity: 0.6; font-size: 0.75rem; margin-left: 5px;">(點擊查看)</span>：</div>
+            <h3>建議配置</h3>
             <div style="font-size: 0.85rem; line-height: 1.6; color: var(--text);">
               ${suggestedContent}
             </div>
@@ -3679,11 +3268,11 @@ function openModal(d, fromBladeId) {
               const matchedVariant = variants.find(v => v.productCode === prod.id);
               const pImg = (matchedVariant && matchedVariant.img) ? matchedVariant.img : getImgUrl(prod);
               const pImgHtml = pImg 
-                ? `<img class="product-mini-img" src="${pImg}">` 
+                ? `<img class="product-mini-img" ${previewAttrs(pImg)}>`
                 : `<div class="product-mini-ph">${prod.name}</div>`;
                 
               productsHtml += `
-                <div class="product-mini-card" onclick='modalHistory.push(currentModalData); openModal(DB.find(x=>x.id==="${prod.id}"&&x.cat==="blade"))'>
+                <div class="product-mini-card" onclick='openModal(DB.find(x=>x.id==="${prod.id}"&&x.cat==="blade"))'>
                    ${pImgHtml}
                    <div class="product-mini-name">${prod.name}</div>
                    <div class="product-mini-id">${prod.id}</div>
@@ -3701,7 +3290,7 @@ function openModal(d, fromBladeId) {
           extraCodes.forEach(code => {
             const variant = variants.find(v => v.productCode === code);
             const pImgHtml = (variant && variant.img)
-              ? `<img class="product-mini-img" src="${variant.img}">`
+              ? `<img class="product-mini-img" ${previewAttrs(variant.img)}>`
               : `<div class="product-mini-ph">${code}</div>`;
             productsHtml += `
               <div class="product-mini-card ghost" title="${code}：零件顏色資料存在，但天梯資料尚未收錄">
@@ -3733,7 +3322,7 @@ function openModal(d, fromBladeId) {
             extraCodes.forEach(code => {
               const variant = variants.find(v => v.productCode === code);
               const pImgHtml = (variant && variant.img)
-                ? `<img class="product-mini-img" src="${variant.img}">`
+                ? `<img class="product-mini-img" ${previewAttrs(variant.img)}>`
                 : `<div class="product-mini-ph">${code}</div>`;
               productsHtml += `
                 <div class="product-mini-card ghost" title="${code}：零件顏色資料存在，但天梯資料尚未收錄">
@@ -3752,29 +3341,30 @@ function openModal(d, fromBladeId) {
           }
       }
 
-  const overlay = document.createElement("div");
+  const overlay = document.createElement('dialog');
   overlay.className = "modal-overlay";
   overlay.innerHTML = `
     <div class="modal-box">
-      ${modalHistory.length > 0 ? `<button class="modal-back" onclick="goBackModal()" title="返回上一個"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>` : ""}
+      ${detailStack.length > 0 ? `<button class="modal-back" onclick="goBackModal()" title="返回上一個"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>` : ""}
       <button class="modal-close" onclick="closeModal()" title="關閉"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
-      ${imgHtml}
-      <div style="text-align:center; margin-bottom:1.5rem">
-        <span style="color:${color}; font-family:'Barlow Condensed', sans-serif; font-weight:900; font-size:1.1rem; display:inline-block; padding: 4px 18px; background:${color}18; border: 1px solid ${color}55; border-radius: 999px; margin-bottom: 8px; letter-spacing: 0.08em; box-shadow: 0 0 14px ${color}28;">${d.tier === "-" ? "-" : d.tier + " 級"}</span>
-        <div class="modal-name">${d.name}</div>
-        <div class="modal-id">${d.cat === "blade" ? d.id : "獨立零件"}</div>
+      <div class="detail-summary">
+        ${imgHtml}
+        <div class="detail-identity">
+          <div class="modal-name">${d.name}</div>
+          ${d.cat === 'blade' || fromBladeId ? `<div class="modal-id">${d.cat === 'blade' ? d.id : '原裝搭配 · ' + fromBladeId}</div>` : ''}
+          <div class="detail-tags" data-recent-index="${DB.indexOf(d)}">
+            ${recentMark(d, true)}
+            <span class="grade" style="color:${color};background:${color}18;border-color:${color}55">${d.tier === '-' ? '-' : d.tier + ' 級'}</span>
+            ${d.cat === 'blade' ? `<span class="type-pill ${TYPE_CLASSES[d.type] || ''}">${TYPE_LABELS[d.type] || '-'}</span>` : ''}
+          </div>
+        </div>
       </div>
-      <div class="modal-row"><span class="modal-label">分類</span><span class="modal-val">${d.cat === 'assist' ? '輔助戰刃 Assist' : CAT_LABELS[d.cat]}</span></div>
-      <div class="modal-row"><span class="modal-label">類型</span><span class="modal-val">${d.cat === 'assist' ? '輔助戰刃' : TYPE_LABELS[d.type]}</span></div>
+      <div class="buy-rec ${d.buy}">${BUY_LABELS[d.buy]}<span>${BUY_DESCS[d.buy]}</span></div>
       ${sourceRowHtml}
-      
-      <div style="text-align:center; margin-top:0.8rem;">
-        <span class="buy-rec ${d.buy}">${BUY_LABELS[d.buy]}<span style="font-weight:400; opacity:0.7; font-size:0.7rem;">${BUY_DESCS[d.buy]}</span></span>
-      </div>
       ${detailsHtml}
       ${(d.cat === 'ratchet' || d.cat === 'bit' || d.cat === 'assist') ? `
         <div style="margin-top:16px;text-align:center;">
-          <button onclick="modalHistory.push(currentModalData); openPartComboSearch('${d.cat}','${d.id}')" style="
+          <button onclick="openPartComboSearch('${d.cat}','${d.id}')" style="
             font-family:'Barlow Condensed',sans-serif;
             font-size:0.82rem;font-weight:700;letter-spacing:0.06em;
             background:rgba(18,239,206,0.08);border:1px solid rgba(18,239,206,0.25);
@@ -3793,7 +3383,7 @@ function openModal(d, fromBladeId) {
     if (assistEl) {
       const id = assistEl.dataset.assistId;
       const p = DB.find(x => x.id === id && x.cat === 'assist');
-      if (p) { modalHistory.push(currentModalData); openModal(p); }
+      if (p) { openModal(p); }
       return;
     }
     const partEl = e.target.closest('[data-id][data-cat]');
@@ -3801,49 +3391,48 @@ function openModal(d, fromBladeId) {
       const id = partEl.dataset.id;
       const cat = partEl.dataset.cat;
       const p = DB.find(x => x.id === id && x.cat === cat);
-      if (p) { modalHistory.push(currentModalData); openModal(p); }
+      if (p) openModal(p, partEl.classList.contains('stock-row') ? d.id : undefined);
     }
   };
-  document.body.appendChild(overlay);
+  const wrap = overlay.querySelector('.modal-img-wrap');
+  if (imgUrl) {
+    const image = new Image();
+    image.className = 'modal-img';
+    image.alt = d.name;
+    image.fetchPriority = 'high';
+    image.loading = 'eager';
+    image.decoding = 'async';
+    const local = thumbnails[imgUrl];
+    const fallback = local ? imgUrl : thumbnails[getImgUrl(d)];
+    image.onerror = () => {
+      image.onerror = () => { wrap.textContent = d.name; };
+      if (fallback) image.src = fallback;
+      else wrap.textContent = d.name;
+    };
+    image.src = local || imgUrl;
+    wrap.append(image);
+  } else wrap.textContent = d.name;
+  showDetail(overlay, d.cat === 'blade' ? '戰刃 Blade' : CAT_LABELS[d.cat], d, fromBladeId);
 }
-
-function closeModal() {
-  document.querySelector(".modal-overlay")?.remove();
-  modalHistory = [];
-  currentModalData = null;
-}
-
-function goBackModal() {
-  if (modalHistory.length > 0) {
-      const prev = modalHistory.pop();
-      openModal(prev);
-  }
-}
-
-document.addEventListener("keydown", e => {
-  if (e.key==="Escape") closeModal();
-});
 
 // ════════════════════════════════
 //  倉庫系統
 // ════════════════════════════════
 
-const VAULT_PASSWORD = "stan2026";
-const VAULT_SESSION_KEY = "bey_vault_unlocked";
-const VAULT_INVENTORY_KEY = "bey_inventory_v1";
-
-let currentUser = null;
-
-function saveInventory(data) {
-  localStorage.setItem(VAULT_INVENTORY_KEY, JSON.stringify(data));
-}
-function loadInventory() {
-  try { return JSON.parse(localStorage.getItem(VAULT_INVENTORY_KEY) || '{"ownedBlades":[],"blade":[],"ratchet":[],"bit":[],"assist":[],"bladeCover":[]}'); }
-  catch { return { ownedBlades:[], blade:[], ratchet:[], bit:[], assist:[], bladeCover:[] }; }
-}
 
 let vaultTab = "inventory";
 
+let ladderPosition=null;
+function rememberLadder(){
+  if(!ladderPosition) ladderPosition={top:scrollY,left:scrollX,behavior:'instant'};
+}
+function restoreLadder(){
+  if(!ladderPosition) return;
+  const position=ladderPosition;
+  ladderPosition=null;
+  window.scrollTo(position);
+  requestAnimationFrame(()=>{if(!ladderPosition) window.scrollTo(position)});
+}
 function goHome() {
   document.getElementById("vaultPage").classList.remove("active");
   document.getElementById("sharePage").classList.remove("active");
@@ -3853,6 +3442,7 @@ function goHome() {
   setIslandActive("home");
 }
 function setIslandActive(which) {
+  if(which==='home') restoreLadder();
   // which: 'home' | 'vault' | 'share' | 'simulator' | 'restock'
   document.querySelectorAll('.fi-btn').forEach(b => b.classList.remove('fi-btn--active'));
   if (which === 'vault') {
@@ -3883,14 +3473,6 @@ document.addEventListener('click', (e) => {
   }
 });
 
-function openSimulator() {
-  document.getElementById('sharePage').classList.remove('active');
-  document.getElementById('vaultPage').classList.remove('active');
-  document.getElementById('restockPage').classList.remove('active');
-  document.getElementById('simulatorPage').classList.add('active');
-  document.body.style.overflow = 'hidden';
-  setIslandActive('simulator');
-}
 function closeSimulator() {
   document.getElementById('simulatorPage').classList.remove('active');
   document.body.style.overflow = '';
@@ -3898,6 +3480,8 @@ function closeSimulator() {
 }
 
 function openVault() {
+  if(!activeSnapshot){showInventoryToast('資料尚未載入，請稍後再試');return}
+  rememberLadder();
   document.getElementById("sharePage").classList.remove("active");
   document.getElementById("simulatorPage").classList.remove("active");
   document.getElementById("restockPage").classList.remove("active");
@@ -3906,10 +3490,6 @@ function openVault() {
   vp.classList.add("active");
   document.body.style.overflow = "hidden";
   setIslandActive("vault");
-  // 開啟倉庫時掃描一次，讓已有的散件自動升級為原裝
-  const _inv = loadInventory();
-  autoPromoteToOwned(_inv);
-  saveInventory(_inv);
   renderVaultMain();
 }
 function closeVault() {
@@ -4038,18 +3618,13 @@ const SPECIAL_THEMES_CSV = 'https://docs.google.com/spreadsheets/d/1TBHOpcsv25bB
 const VARIANTS_CSV = 'https://docs.google.com/spreadsheets/d/1TBHOpcsv25bBfWERq14CBIy4P1G7j-qpPhmclx_nTWI/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent('零件各版本款');
 
 let PART_VARIANTS = {};
-let _variantsLoaded = false;
-
-async function loadPartVariants() {
-  if (_variantsLoaded) return;
-  try {
-    const res = await fetch(VARIANTS_CSV + '&t=' + Date.now());
-    const text = await res.text();
-    const rows = text.trim().split('\n').slice(1);
-    rows.forEach(row => {
-      const cols = row.match(/(".*?"|[^,]+)(?=,|$)/g) || [];
-      const clean = cols.map(c => c.replace(/^"|"$/g,'').trim());
-      const [id, cat, color, img, sourceCode] = clean;
+function loadPartVariants() {
+  return catalogReady;
+}
+function processVariants(text) {
+    PART_VARIANTS = Object.create(null);
+    parseCSV(text).slice(1).forEach(row => {
+      const [id, cat, color, img, sourceCode] = row.map(s=>s.trim());
       if (!id || !color) return;
       if (!PART_VARIANTS[id]) PART_VARIANTS[id] = [];
       const entry = { color, img: img || '' };
@@ -4060,8 +3635,6 @@ async function loadPartVariants() {
       }
       PART_VARIANTS[id].push(entry);
     });
-    _variantsLoaded = true;
-  } catch(e) { console.warn('配色資料載入失敗', e); }
 }
 let SPECIAL_THEMES = [];
 let _specialThemesLoaded = false;
@@ -4078,7 +3651,7 @@ function saveUnlockedId(id) {
 async function loadSpecialThemes() {
   if (_specialThemesLoaded) return;
   try {
-    const res = await fetch(SPECIAL_THEMES_CSV + '&t=' + Date.now());
+    const res = await fetch(SPECIAL_THEMES_CSV,{cache:'no-cache'});
     const text = await res.text();
     const rows = text.trim().split('\n').slice(1);
     SPECIAL_THEMES = rows.map(row => {
@@ -4110,6 +3683,7 @@ let shareState = {
 };
 
 function openShare() {
+  rememberLadder();
   document.getElementById("vaultPage").classList.remove("active");
   document.getElementById("simulatorPage").classList.remove("active");
   document.getElementById("restockPage").classList.remove("active");
@@ -4118,15 +3692,17 @@ function openShare() {
   sp.classList.add("active");
   document.body.style.overflow = "hidden";
   setIslandActive("share");
-  loadSpecialThemes().then(() => renderSharePage());
-  loadPartVariants();
+  Promise.all([loadSpecialThemes(),loadPartVariants()]).then(() => {
+    restoreComboDraft();
+    renderSharePage();
+  });
 }
 function closeShare() {
   document.getElementById("sharePage").classList.remove("active");
   document.body.style.overflow = "";
   setIslandActive("home");
 }
-async function shareImage(dataUrl) {
+async function shareImage(dataUrl,filename='beyblade_combo.png') {
   // 判斷是否為手機裝置
   const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
@@ -4134,18 +3710,18 @@ async function shareImage(dataUrl) {
     try {
       const res = await fetch(dataUrl);
       const blob = await res.blob();
-      const file = new File([blob], 'beyblade_combo.png', { type: 'image/png' });
+      const file = new File([blob], filename, { type: 'image/png' });
       if (navigator.canShare({ files: [file] })) {
         await navigator.share({ files: [file], title: 'Beyblade X Combo' });
         return;
       }
-    } catch(e) { /* 取消或失敗，退回下載 */ }
+    } catch(e) { if(e.name==='AbortError') return; }
   }
 
   // 電腦版或手機分享失敗：直接下載
   const a = document.createElement('a');
   a.href = dataUrl;
-  a.download = 'beyblade_combo.png';
+  a.download = filename;
   a.click();
 }
 
@@ -4296,9 +3872,9 @@ function renderSharePage() {
     const cells = partOrder.map(part => {
       const item = combo[part];
       if (item) {
-        const imgUrl = part==='blade'||part==='assist' ? getImgUrl(item) : (item._variantImgUrl || PARTS_IMG[item.id]||'');
+        const imgUrl = item._variantImgUrl || (part==='blade'||part==='assist' ? getImgUrl(item) : PARTS_IMG[item.id]||'');
         const thumb = imgUrl
-          ? `<img src="${imgUrl}" style="width:44px;height:44px;object-fit:contain;">`
+          ? `<img ${previewAttrs(imgUrl, true)} style="width:44px;height:44px;object-fit:contain;">`
           : `<div style="width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.1);"></div>`;
         return `<div style="display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:6px 4px;border-radius:10px;border:1px solid ${rc.border};background:${rc.bg};" onclick="openPartPicker(${row},'${part}')">
           ${thumb}
@@ -4335,7 +3911,7 @@ function renderSharePage() {
     ${comboRows}
     <textarea class="share-input" id="shareNoteInput" placeholder="組合備註" rows="3"
       style="resize:none;text-align:left;width:100%;box-sizing:border-box;margin-bottom:12px;"
-      oninput="shareState.note=this.value;renderShareCanvas()">${shareState.note||''}</textarea>
+      oninput="shareState.note=this.value;renderShareCanvas()"></textarea>
     <div onclick="shareState.showNames=!shareState.showNames;this.querySelector('.sn-dot').style.transform=shareState.showNames?'translateX(18px)':'translateX(0)';this.querySelector('.sn-track').style.background=shareState.showNames?'var(--accent)':'rgba(255,255,255,0.12)';renderShareCanvas();" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;cursor:pointer;margin-bottom:12px;user-select:none;">
       <span style="font-size:0.82rem;color:var(--muted);">顯示零件名稱</span>
       <div class="sn-track" style="width:36px;height:20px;border-radius:999px;background:rgba(255,255,255,0.12);position:relative;transition:background 0.2s;flex-shrink:0;">
@@ -4348,11 +3924,18 @@ function renderSharePage() {
     <div class="share-preview-wrap"><canvas id="shareCanvas" width="1600" height="2160" style="width:100%;display:block;border-radius:14px;"></canvas></div>
     <div id="shareDownloadBtn"></div>`;
 
+  document.querySelector('#shareContent textarea').value=shareState.note;
+  if(shareState.showNames){
+    document.querySelector('#shareContent .sn-dot').style.transform='translateX(18px)';
+    document.querySelector('#shareContent .sn-track').style.background='var(--accent)';
+  }
   renderShareCanvas();
   requestAnimationFrame(initBgOptionsScroll);
 }
 
 async function renderShareCanvas(transparentMode = false) {
+  saveComboDraft();
+  const version=++comboVersion;
   // 確保 canvas 存在
   const wrap = document.querySelector('.share-preview-wrap');
   if (!wrap) return;
@@ -4376,10 +3959,11 @@ async function renderShareCanvas(transparentMode = false) {
     await new Promise(resolve => {
       const img = new Image();
       img.crossOrigin = 'anonymous';
-      img.onload = () => { ctx.drawImage(img, 0, 0, W, H); resolve(); };
-      img.onerror = () => { ctx.fillStyle = '#0a0b10'; ctx.fillRect(0,0,W,H); resolve(); };
+      img.onload = () => { if(version===comboVersion) ctx.drawImage(img, 0, 0, W, H); resolve(); };
+      img.onerror = () => { if(version===comboVersion){ctx.fillStyle = '#0a0b10'; ctx.fillRect(0,0,W,H);} resolve(); };
       img.src = specialTheme.preview_url;
     });
+    if(version!==comboVersion) return;
   } else if (theme) {
     // 底色 + 光暈
     ctx.fillStyle = theme.colors[0];
@@ -4571,15 +4155,8 @@ async function renderShareCanvas(transparentMode = false) {
     });
   });
 
-  const imgResults = await Promise.all(loadTasks.map(task =>
-    new Promise(resolve => {
-      const img = new Image();
-      img.crossOrigin='anonymous';
-      img.onload  = ()=>resolve({...task, img});
-      img.onerror = ()=>resolve({...task, img:null});
-      img.src = task.imgUrl;
-    })
-  ));
+  const imgResults = await Promise.all(loadTasks.map(async task=>({...task,img:await shareAsset(task.imgUrl)})));
+  if(version!==comboVersion) return;
 
   imgResults.forEach(r => {
     if (!r.img) return;
@@ -4657,7 +4234,7 @@ async function renderShareCanvas(transparentMode = false) {
   ctx.font='400 16px "Inter",sans-serif';
   ctx.fillStyle='rgba(255,255,255,0.28)';
   ctx.textAlign='center';
-  ctx.fillText('https://stan-yao.github.io/beyblade_x_tier/', W/2, H-24);
+  ctx.fillText('./', W/2, H-24);
   ctx.textAlign='left';
 
   // 更新下載按鈕（canvas 保持不動，不觸發頁面跳動）
@@ -4743,6 +4320,7 @@ function openPartPicker(row, part) {
         <div class="blade-picker-title">選擇第 ${row+1} 組 — ${partLabels[part]}</div>
         <button onclick="closeBladePicker()" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:var(--muted);border-radius:999px;width:28px;height:28px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;">✕</button>
       </div>
+      <div class="vault-tabs"><button class="vault-tab active" onclick="pickerSource(false)">全部</button><button class="vault-tab" onclick="pickerSource(true)">我的收藏</button></div>
       <input class="blade-picker-search" id="bladePickerSearch" placeholder="搜尋…" autocomplete="off" oninput="renderPartPickerList(this.value)">
     </div>
     <div class="blade-picker-list" id="bladePickerList"></div>
@@ -4773,6 +4351,7 @@ function openPartPicker(row, part) {
 function renderPartPickerList(q) {
   const list = document.getElementById('bladePickerList');
   if (!list || !shareState.pickerTarget) return;
+  if(shareState.pickerTarget.owned) return ownedPicker(list,q);
   const { row, part } = shareState.pickerTarget;
   const catMap = { assist:'assist', blade:'blade', ratchet:'ratchet', bit:'bit' };
   const items = DB.filter(x=>x.cat===catMap[part]);
@@ -4796,7 +4375,7 @@ function renderPartPickerList(q) {
     </div>` : '') + uniqueItems.map(item => {
     const imgUrl = part==='blade'||part==='assist' ? getImgUrl(item) : PARTS_IMG[item.id]||'';
     const thumb = imgUrl
-      ? `<img src="${imgUrl}" crossorigin="anonymous" width="44" height="44" style="object-fit:contain;flex-shrink:0;">`
+      ? `<img ${previewAttrs(imgUrl)} crossorigin="anonymous" width="44" height="44" style="object-fit:contain;flex-shrink:0;">`
       : `<div class="blade-picker-item-ph"></div>`;
     return `<div class="blade-picker-item" onclick="selectPartForSlot('${item.id}')">
       ${thumb}
@@ -4821,7 +4400,7 @@ function selectPartForSlot(itemId) {
   const item = DB.find(x=>x.id===itemId&&x.cat===catMap[part])
             || DB.find(x=>x.id===itemId);
   if (!item) return;
-  shareState.combos[row][part] = item;
+  shareState.combos[row][part] = {...item};
 
   // 戰刃選好後自動帶入原裝固鎖/軸心/輔助
   if (part==='blade') {
@@ -4884,7 +4463,7 @@ function openVariantPicker(row, part, item) {
     onmouseover="this.style.borderColor='var(--accent)';this.style.background='rgba(18,239,206,0.06)'"
     onmouseout="this.style.borderColor='var(--border)';this.style.background='var(--surface2)'">
       ${v.img
-        ? `<img src="${v.img}" style="width:48px;height:48px;object-fit:contain;border-radius:8px;background:rgba(255,255,255,0.04);">`
+        ? `<img ${previewAttrs(v.img)} style="width:48px;height:48px;object-fit:contain;border-radius:8px;background:rgba(255,255,255,0.04);">`
         : `<div style="width:48px;height:48px;border-radius:8px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-size:0.6rem;color:var(--muted);">無圖</div>`
       }
       <div>
@@ -4933,7 +4512,8 @@ function openVariantPicker(row, part, item) {
 }
 
 function selectVariant(row, part, variantIndex) {
-  const item = shareState.combos[row][part];
+  const item = {...shareState.combos[row][part]};
+  shareState.combos[row][part]=item;
   if (!item) return;
   if (variantIndex === null) {
     delete item._variantImgUrl;
@@ -4943,7 +4523,6 @@ function selectVariant(row, part, variantIndex) {
   }
   document.getElementById('variantPicker')?.remove();
   renderSharePage();
-  renderShareCanvas();
 }
 
 function renderVaultMain() {
@@ -4957,7 +4536,7 @@ function renderVaultMain() {
   document.getElementById("vaultContent").innerHTML = `
     ${noticeHtml}
     <div class="vault-tabs">
-      <button class="vault-tab ${vaultTab==='inventory'?'active':''}" onclick="switchVaultTab('inventory')">零件倉庫 PARTS</button>
+      <button class="vault-tab ${vaultTab==='inventory'?'active':''}" onclick="switchVaultTab('inventory')">我的收藏</button>
       <button class="vault-tab ${vaultTab==='analysis'?'active':''}" onclick="switchVaultTab('analysis')">配置分析 COMBO</button>
       <button class="vault-tab ${vaultTab==='transfer'?'active':''}" onclick="switchVaultTab('transfer')">資料轉移 SYNC</button>
     </div>
@@ -4972,9 +4551,14 @@ function switchVaultTab(tab) {
   renderVaultTab();
 }
 function renderVaultTab() {
-  if (vaultTab === "inventory") renderInventory();
-  else if (vaultTab === "analysis") renderAnalysis();
-  else renderTransfer();
+  try {
+    if (vaultTab === "inventory") renderInventory();
+    else if (vaultTab === "analysis") renderAnalysis();
+    else renderTransfer();
+  } catch(e) {
+    console.warn('倉庫讀取失敗', e);
+    document.getElementById('vaultTabContent').textContent='倉庫無法讀取。請檢查裝置空間，或至「資料轉移」復原備份。';
+  }
 }
 
 let invSubTab = "owned";
@@ -5023,8 +4607,9 @@ function renderTransfer() {
         </button>
         <div id="importResult" style="margin-top:10px;min-height:20px;"></div>
       </div>
-
+      <div id="backupActions"></div>
     </div>`;
+  renderBackupActions();
 }
 
 function exportData() {
@@ -5050,12 +4635,12 @@ function importData() {
   try {
     const json = decodeURIComponent(escape(atob(raw)));
     const data = JSON.parse(json);
-    if (typeof data !== 'object' || data === null) throw new Error();
-    saveInventory(data);
+    if(!confirm('確定要以匯入的庫存取代目前資料？')) return;
+    replaceInventory(data);
     showTransferMsg("importResult", "✅ 匯入成功！倉庫資料已更新。", "success");
     document.getElementById("importInput").value = "";
   } catch {
-    showTransferMsg("importResult", "❌ 代碼無效，請確認是否完整複製。", "danger");
+    showTransferMsg("importResult", "匯入失敗，請確認代碼及裝置空間。", "danger");
   }
 }
 
@@ -5070,6 +4655,10 @@ function showTransferMsg(id, msg, type) {
 }
 
 function renderInventory() {
+  renderCollection();
+}
+
+function renderLegacyInventory() {
   const inv = loadInventory();
   const fromBlades = getPartsFromOwnedBlades(inv);
 
@@ -5262,7 +4851,7 @@ function renderOverview(inv, fromBlades) {
         ${overviewDeleteMode ? `onclick="overviewToggleSelect('${bladeKey}')"` : `onclick="openModal(DB.find(x=>x.id==='${bid}'&&x.cat==='blade'))"`}
         style="cursor:pointer;position:relative;${bladeSelected?'border-color:var(--danger) !important;outline:1.5px solid var(--danger);':''}">
         ${overviewDeleteMode ? `<div class="overview-del-badge" style="position:absolute;top:4px;right:4px;width:16px;height:16px;border-radius:50%;background:${bladeSelected?'var(--danger)':'rgba(255,255,255,0.2)'};display:flex;align-items:center;justify-content:center;font-size:0.55rem;color:#fff;font-weight:700;z-index:2;">✕</div>` : ''}
-        ${bladeImg ? `<img class="owned-blade-thumb" src="${bladeImg}" loading="lazy">` : `<div class="owned-blade-thumb-ph">${bid}</div>`}
+        ${bladeImg ? `<img class="owned-blade-thumb" ${previewAttrs(bladeImg)}>` : `<div class="owned-blade-thumb-ph">${bid}</div>`}
         <div class="owned-blade-info" style="flex:1;min-width:0;">
           <div class="owned-blade-name">${blade.name}</div>
           <div class="owned-blade-id">${bid}</div>
@@ -5288,7 +4877,7 @@ function renderOverview(inv, fromBlades) {
           ${canDel ? `onclick="overviewToggleSelect('${key}')"` : `onclick="openModal(DB.find(x=>x.id==='${p.val}'&&x.cat==='${p.cat}'),'${bid}')"`}
           style="cursor:pointer;position:relative;${isSelected?'border-color:var(--danger) !important;outline:1.5px solid var(--danger);':''}">
           ${canDel ? `<div class="overview-del-badge" style="position:absolute;top:4px;right:4px;width:16px;height:16px;border-radius:50%;background:${isSelected?'var(--danger)':'rgba(255,255,255,0.2)'};display:flex;align-items:center;justify-content:center;font-size:0.55rem;color:#fff;font-weight:700;z-index:2;">✕</div>` : ''}
-          ${img ? `<img class="owned-blade-thumb" src="${img}" loading="lazy" style="background:transparent;">` : `<div class="owned-blade-thumb-ph">${p.val}</div>`}
+          ${img ? `<img class="owned-blade-thumb" ${previewAttrs(img)} style="background:transparent;">` : `<div class="owned-blade-thumb-ph">${p.val}</div>`}
           <div class="owned-blade-info" style="flex:1;min-width:0;">
             <div class="owned-blade-name">${p.val}</div>
             ${matched?.productCode ? `<div class="owned-blade-id">${matched.productCode}</div>` : ''}
@@ -5323,7 +4912,7 @@ function renderOverview(inv, fromBlades) {
     return [...ids].sort().map(id => {
       const item = DB.find(x => x.id === id && x.cat === cat) || DB.find(x => x.id === id);
       const imgUrl = item ? getImgUrl(item) : '';
-      const thumb = imgUrl ? `<img class="owned-blade-thumb" src="${imgUrl}" alt="${id}" loading="lazy">` : `<div class="owned-blade-thumb-ph">${id}</div>`;
+      const thumb = imgUrl ? `<img class="owned-blade-thumb" ${previewAttrs(imgUrl)} alt="${id}">` : `<div class="owned-blade-thumb-ph">${id}</div>`;
       const fromB = (cat==='ratchet'&&fromBlades.ratchet.has(id))||(cat==='bit'&&fromBlades.bit.has(id))||(cat==='assist'&&fromBlades.assist.has(id))||(cat==='bladeCover'&&fromBlades.bladeCover.has(id));
       const isManual = (inv[cat] || []).includes(id);
       const variants = PART_VARIANTS[id] || [];
@@ -5351,7 +4940,7 @@ function renderOverview(inv, fromBlades) {
         const isAuto = fromB && selectedIndices.length === 0;
         return displayIndices.map(i => {
           const v = variants[i]; if (!v) return '';
-          const colorThumb = v.img ? `<img class="owned-blade-thumb" src="${v.img}" alt="${v.color||''}" loading="lazy">` : `<div class="owned-blade-thumb-ph">${v.color||id}</div>`;
+          const colorThumb = v.img ? `<img class="owned-blade-thumb" ${previewAttrs(v.img)} alt="${v.color||''}">` : `<div class="owned-blade-thumb-ph">${v.color||id}</div>`;
           const colorModalClick = item && !overviewDeleteMode ? `onclick="openModal(DB.find(x=>x.id==='${id}'&&x.cat==='${modalCat}'))"` : '';
           const colorAttrs = overviewDeleteMode
             ? delAttrs
@@ -5425,7 +5014,7 @@ function renderOwnedBlades(inv, fromBlades, searchVal = '') {
     const owned = ownedSet.has(blade.id);
     const imgUrl = getImgUrl(blade);
     const thumb = imgUrl
-      ? `<img class="owned-blade-thumb" src="${imgUrl}" alt="${blade.name}">`
+      ? `<img class="owned-blade-thumb" ${previewAttrs(imgUrl)} alt="${blade.name}">`
       : `<div class="owned-blade-thumb-ph">${blade.name}</div>`;
     const partTags = [
       blade.assistBlade ? `<span class="part-tag">輔助${blade.assistBlade}</span>` : '',
@@ -5475,7 +5064,7 @@ function filterOwnedBlades(val) {
   grid.innerHTML = filtered.map(blade => {
     const owned = ownedSet.has(blade.id);
     const imgUrl = getImgUrl(blade);
-    const thumb = imgUrl ? `<img class="owned-blade-thumb" src="${imgUrl}" alt="${blade.name}">` : `<div class="owned-blade-thumb-ph">${blade.name}</div>`;
+    const thumb = imgUrl ? `<img class="owned-blade-thumb" ${previewAttrs(imgUrl)} alt="${blade.name}">` : `<div class="owned-blade-thumb-ph">${blade.name}</div>`;
     const partTags = [blade.assistBlade?`<span class="part-tag">輔助${blade.assistBlade}</span>`:'', blade.ratchet?`<span class="part-tag">${blade.ratchet}</span>`:'', blade.bit?`<span class="part-tag">${blade.bit}</span>`:''].filter(Boolean).join('');
     return `<div class="owned-blade-card${owned?' owned':''}" onclick="toggleOwnedBlade('${blade.id}')">
       <div class="owned-blade-check">${owned?`<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#0a0b10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`:''}</div>
@@ -5754,7 +5343,7 @@ function renderPvpGrid(variants) {
       ? (v.productName ? `${v.productCode}` : v.productCode)
       : (v.color || '未知');
     const imgHtml = v.img
-      ? `<img src="${v.img}" alt="${v.color||''}">`
+      ? `<img ${previewAttrs(v.img)} alt="${v.color||''}">`
       : `<div class="pvp-no-img">${v.color || '?'}</div>`;
     return `
       <div class="pvp-card${isActive ? ' active' : ''}" onclick="pvpToggle(${i})">
@@ -6269,9 +5858,11 @@ function closeAnnouncement() {
 
 loadSpecialThemes();
 loadAnnouncement();
+const CC_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbydGtXtIYGRjUhTk6oKmIKo2mC0SiGP6ii1B-nJY7nalSa7XLnEW4bLmySARYiiW3uo/exec"; // ← 部署後填入
+
 
 // ══════════════ 海巡配置：隱藏新增功能 ══════════════
-const CC_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbydGtXtIYGRjUhTk6oKmIKo2mC0SiGP6ii1B-nJY7nalSa7XLnEW4bLmySARYiiW3uo/exec"; // ← 部署後填入
+
 
 let _ccLongPressTimer = null;
 function ccAttachTrigger() {
@@ -6564,6 +6155,58 @@ async function submitCommunityCombo() {
   }
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 document.addEventListener('click', (e) => {
   const pairs = [
     ['ccBladeDropdown', 'ccBladeInput'],
@@ -6728,6 +6371,7 @@ function scorerStart() {
 }
 
 function openScorer() {
+  rememberLadder();
   loadScorerState();
   applyScorerTheme();
   renderScorerThemePopover();
@@ -6740,7 +6384,9 @@ function openScorer() {
 
 function closeScorer() {
   document.getElementById('scorerPage').classList.remove('active');
-  document.body.style.overflow = '';
+  const covered=document.querySelector('.share-page.active,.vault-page.active');
+  document.body.style.overflow = covered?'hidden':'';
+  if(!covered) restoreLadder();
   document.getElementById('scorerThemePopover').classList.remove('show');
 }
 
@@ -6752,61 +6398,6 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// ══════════════ 版本更新偵測 ══════════════
-const VERSION_CHECK_URL = "https://stan-yao.github.io/beyblade_x_tier/version.json";
-
-async function checkForUpdate() {
-  try {
-    const res = await fetch(VERSION_CHECK_URL + "?t=" + Date.now(), { cache: 'no-store' });
-    const data = await res.json();
-    const latestVersion = data.version;
-    const currentVersion = localStorage.getItem('bey_app_version');
-
-    if (!currentVersion) {
-      // 第一次造訪：直接記錄目前版本，不顯示提示
-      localStorage.setItem('bey_app_version', latestVersion);
-      return;
-    }
-
-    if (currentVersion !== latestVersion) {
-      document.getElementById('updateBanner').classList.add('show');
-    }
-  } catch(e) {
-    console.warn('版本檢查失敗', e);
-  }
-}
-
-async function applyUpdate() {
-  try {
-    const res = await fetch(VERSION_CHECK_URL + "?t=" + Date.now(), { cache: 'no-store' });
-    const data = await res.json();
-    localStorage.setItem('bey_app_version', data.version);
-  } catch(e) {}
-
-  // 清除所有資料快取，強制重新抓取最新內容
-  localStorage.removeItem('bey_db_v3');
-  localStorage.removeItem('bey_img_v2');
-  localStorage.removeItem('bey_parts_img_v2');
-  localStorage.removeItem('bey_parts_tier_v1');
-  localStorage.removeItem('bey_date_v2');
-  localStorage.removeItem(COMBO_STATS_CACHE_KEY);
-  localStorage.removeItem(COMBO_STATS_FULL_CACHE_KEY);
-  localStorage.removeItem('bey_combo_stats_v1');
-  localStorage.removeItem('bey_combo_stats_full_v1');
-  localStorage.removeItem('bey_parts_count_v2');
-
-  // 嘗試清除瀏覽器層級快取（Cache Storage API，部分瀏覽器支援）
-  if ('caches' in window) {
-    try {
-      const keys = await caches.keys();
-      await Promise.all(keys.map(k => caches.delete(k)));
-    } catch(e) {}
-  }
-
-  // 強制重新載入頁面（加時間戳避免 HTML 本身被快取）
-  window.location.href = window.location.pathname + '?_=' + Date.now();
-}
-
 function hideSplash() {
   const splash = document.getElementById('splashScreen');
   if (!splash) return;
@@ -6816,12 +6407,7 @@ function hideSplash() {
 // 保險機制：最多等 8 秒，避免載入失敗時 splash 卡住不消失
 setTimeout(hideSplash, 8000);
 
-(async () => {
-  await loadComboStats();
-  await loadData();
-  await loadPartVariants();
-  hideSplash();
-})();
+catalogReady = startCatalog().finally(hideSplash);
 
 // ════════════════════════════════════════════════
 // 組合模擬器
@@ -6831,7 +6417,7 @@ setTimeout(hideSplash, 8000);
   let simSeries   = 'bxux';
   let simSelected = { blade:null, ratchet:null, bit:null, assist:null };
   let simPickerCat = null;
-  let simDbLoaded = false;
+  let ownedOnly=false, ownedItems=[];
 
   const SIM_LABELS   = { blade:'戰刃', ratchet:'固鎖', bit:'軸心', assist:'輔助戰刃' };
   const SIM_DEFAULTS = { blade:'點擊選擇戰刃', ratchet:'點擊選擇固鎖', bit:'點擊選擇軸心', assist:'點擊選擇輔助戰刃' };
@@ -6840,16 +6426,17 @@ setTimeout(hideSplash, 8000);
 
   // 進入模擬器頁面時初始化 DB（DB 已由主頁面載入）
   window.openSimulator = function() {
+    rememberLadder();
     document.getElementById('sharePage').classList.remove('active');
     document.getElementById('vaultPage').classList.remove('active');
     document.getElementById('restockPage').classList.remove('active');
     document.getElementById('simulatorPage').classList.add('active');
     document.body.style.overflow = 'hidden';
     setIslandActive('simulator');
-    if (!simDbLoaded && DB && DB.length > 0) simDbLoaded = true;
   };
 
   window.simSetSeries = function(s) {
+    if(simSeries===s) return;
     simSeries = s;
     document.querySelectorAll('.sim-series-btn').forEach(b => b.classList.remove('active'));
     document.querySelector('.sim-series-btn.sim-' + (s==='bxux'?'bx':'cx')).classList.add('active');
@@ -6864,45 +6451,64 @@ setTimeout(hideSplash, 8000);
     simPickerCat = cat;
     document.getElementById('simPickerTitle').textContent = '選擇' + SIM_LABELS[cat];
     document.getElementById('simPickerSearch').value = '';
-    simRenderList('');
+    simSourceMode(ownedOnly);
     document.getElementById('simPickerOverlay').classList.add('show');
-    setTimeout(() => document.getElementById('simPickerSearch').focus(), 100);
   };
   window.simClosePicker = function() {
     document.getElementById('simPickerOverlay').classList.remove('show');
     simPickerCat = null;
   };
   window.simFilterPicker = function(q) { simRenderList(q); };
+  window.simSourceMode = function(owned){
+    ownedOnly=owned;
+    document.querySelectorAll('#simSource button').forEach((btn,i)=>{
+      const active=i===Number(owned);
+      btn.classList.toggle('active',active);
+      btn.setAttribute('aria-pressed',active);
+    });
+    if(owned){
+      try{
+        ownedItems=renderCollection.snapshot().filter(v=>v.cat===simPickerCat&&v.n);
+      }catch{
+        ownedItems=null;
+      }
+    }
+    simRenderList(document.getElementById('simPickerSearch').value);
+  };
 
   function simRenderList(q) {
-    const catMap = { blade:'blade', ratchet:'ratchet', bit:'bit', assist:'assist' };
-    let items = DB.filter(x => x.cat === catMap[simPickerCat]);
-    if (q) items = items.filter(x => simNorm(x.id).includes(simNorm(q)) || (x.name && x.name.includes(q)));
-    items.sort((a,b) => a.id.localeCompare(b.id, 'zh-TW', {numeric:true}));
     const listEl = document.getElementById('simPickerList');
+    listEl.scrollTop=0;
+    if(ownedOnly&&!ownedItems){listEl.textContent='無法讀取收藏，請至倉庫確認存檔。';return}
+    const term=norm(q);
+    const items=(ownedOnly?ownedItems.map(collectionPart):DB.filter(x=>x.cat===simPickerCat))
+      .filter(x=>[x.id,x.name,x.color,x.productCode].some(v=>norm(v).includes(term)))
+      .sort((a,b)=>Number(norm(b.id)===term)-Number(norm(a.id)===term)||a.id.localeCompare(b.id,'zh-TW',{numeric:true}));
     if (items.length === 0) { listEl.innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted);font-size:0.8rem;">找不到符合的零件</div>'; return; }
     listEl.innerHTML = items.map(x => {
-      const imgUrl = x.cat === 'blade' ? (IMG[x.id+'_'+x.name] || IMG[x.id] || '') : (PARTS_IMG[x.id] || '');
-      return `<div class="sim-picker-item ${simSelected[simPickerCat]?.id===x.id?'selected':''}" onclick="simSelectPart('${x.id}')">
-        ${imgUrl ? `<img src="${imgUrl}" loading="lazy">` : `<div class="sim-picker-item-ph">${x.id}</div>`}
+      const imgUrl = x._variantImgUrl || getImgUrl(x);
+      const current=simSelected[simPickerCat];
+      const selected=ownedOnly?current?.collectionKey===x.collectionKey:current?.id===x.id&&current?.name===x.name;
+      return `<button class="sim-picker-item ${selected?'selected':''}">
+        ${imgUrl ? `<img alt="" ${previewAttrs(imgUrl)}>` : `<div class="sim-picker-item-ph">${x.id}</div>`}
         <div class="sim-picker-item-info">
           <div class="sim-picker-item-id">${x.id}</div>
-          <div class="sim-picker-item-name">${x.name && x.name!==x.id ? x.name : ''}</div>
+          <div class="sim-picker-item-name">${[x.name!==x.id?x.name:'',x.color,x.productCode,ownedOnly?'×'+x.count:''].filter(Boolean).join(' · ')}</div>
         </div>
         <div class="sim-picker-item-tier">${x.tier||''}</div>
-      </div>`;
+      </button>`;
     }).join('');
+    listEl.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>simSelectPart(items[i]));
   }
 
-  window.simSelectPart = function(id) {
-    const item = DB.find(x => x.id===id && x.cat===simPickerCat);
+  function simSelectPart(item) {
     if (!item) return;
     simSelected[simPickerCat] = item;
     simUpdateCard(simPickerCat);
     simUpdateCalc();
     simClosePicker();
     document.getElementById('simScoreSection').classList.remove('show');
-  };
+  }
 
   function simUpdateCard(cat) {
     const item = simSelected[cat];
@@ -6910,8 +6516,14 @@ setTimeout(hideSplash, 8000);
     const nameEl = document.getElementById('sim-name-' + cat);
     const tierEl = document.getElementById('sim-tier-' + cat);
     if (!card || !nameEl) return;
+    const thumb=card.querySelector('.sim-part-thumb');
+    const original=thumb.firstElementChild;
+    thumb.querySelector('.chosen-part')?.remove();
+    const url=item&&(item._variantImgUrl||getImgUrl(item));
+    original.hidden=!!url;
+    if(url) thumb.insertAdjacentHTML('beforeend','<img class="chosen-part" alt="" '+previewAttrs(url,true)+'>');
     if (item) {
-      nameEl.textContent = item.id + (item.name && item.name!==item.id ? ' · ' + item.name : '');
+      nameEl.textContent = [item.id,item.name!==item.id?item.name:'',item.color].filter(Boolean).join(' · ');
       nameEl.classList.remove('empty');
       if (tierEl) tierEl.textContent = item.tier ? '階級 ' + item.tier : '';
       card.classList.add('selected');
@@ -6928,6 +6540,7 @@ setTimeout(hideSplash, 8000);
     const ready = req.every(c => simSelected[c]);
     const btn = document.getElementById('simCalcBtn');
     btn.disabled = !ready;
+    document.getElementById('simShareBtn').hidden=!ready;
     document.getElementById('simCalcMain').textContent = ready ? '計算搭配分數' : '選擇所有零件後計算';
     document.getElementById('simCalcSub').textContent = ready
       ? '計算組合性能與平衡數據'
@@ -7045,6 +6658,29 @@ setTimeout(hideSplash, 8000);
     }, 50);
   };
 
+  window.simToShare = async function(){
+    if(document.getElementById('simCalcBtn').disabled) return;
+    await Promise.all([loadSpecialThemes(),loadPartVariants()]);
+    restoreComboDraft();
+    const dialog=document.getElementById('simShareRows');
+    if(dialog.open) return;
+    const rows=dialog.querySelector('div');
+    rows.replaceChildren();
+    shareState.combos.forEach((combo,i)=>{
+      const ids=['blade','assist','ratchet','bit'].map(k=>combo[k]?.id).filter(Boolean);
+      const btn=document.createElement('button');
+      btn.textContent='第 '+(i+1)+' 組 · '+(ids.join(' / ')||'空白');
+      btn.onclick=()=>{
+        if(ids.length&&!confirm('取代分享卡第 '+(i+1)+' 組的配置？')) return;
+        shareState.combos[i]=Object.fromEntries(Object.entries(simSelected).map(([k,v])=>[k,v?{...v}:null]));
+        saveComboDraft();
+        dialog.close();
+        openShare();
+      };
+      rows.append(btn);
+    });
+    dialog.showModal();
+  };
   window.simReset = function() {
     simSelected = {blade:null,ratchet:null,bit:null,assist:null};
     ['blade','ratchet','bit','assist'].forEach(c => simUpdateCard(c));
@@ -7282,7 +6918,7 @@ function restockUpdateFromMonitor(data) { if (document.getElementById('restockFi
   }
 }
 
-checkForUpdate();
+
 
 document.getElementById('searchInput').addEventListener('input', function(e) {
   document.getElementById('clearSearchBtn').style.display = e.target.value ? 'block' : 'none';
@@ -7318,7 +6954,7 @@ document.getElementById('searchInput').addEventListener('input', function(e) {
     display:flex;align-items:center;gap:14px;
     box-shadow:0 4px 32px rgba(0,0,0,0.3), 0 0 0 0.5px rgba(255,255,255,0.04) inset;
   ">
-    <img src="https://stan-yao.github.io/beyblade_x_tier/apple-touch-icon.png" style="width:48px;height:48px;border-radius:12px;flex-shrink:0;opacity:0.9;" alt="BeyTier">
+    <img src="thumbs/logo.webp" style="width:48px;height:48px;border-radius:12px;flex-shrink:0;opacity:0.9;" alt="BeyTier">
     <div style="flex:1;min-width:0;">
       <div style="font-size:0.78rem;font-weight:400;color:rgba(220,228,242,0.9);letter-spacing:0.01em;margin-bottom:3px;">加入主畫面，像 App 一樣開啟體驗</div>
       <div style="font-size:0.68rem;color:rgba(160,175,200,0.55);line-height:1.5;">
@@ -7414,22 +7050,6 @@ document.getElementById('searchInput').addEventListener('input', function(e) {
 </div>
 
 <!-- 建議與問題回報 Modal -->
-<!-- 工程師模式密碼驗證 -->
-<div id="engineerPwOverlay" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);align-items:center;justify-content:center;">
-  <div style="background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius-modal);padding:28px 24px;width:88%;max-width:320px;display:flex;flex-direction:column;gap:14px;">
-    <div style="font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:0.1em;color:var(--accent);">⚙ 工程師模式</div>
-    <div style="font-size:0.78rem;color:var(--muted);">請輸入密碼以繼續</div>
-    <input id="engineerPwInput" type="password" placeholder="密碼" autocomplete="off"
-      style="width:100%;padding:10px 14px;background:var(--surface2);border:1px solid var(--border2);border-radius:10px;color:var(--text);font-size:16px;font-family:'Noto Sans TC',sans-serif;outline:none;box-sizing:border-box;"
-      onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border2)'"
-      onkeydown="if(event.key==='Enter')confirmEngineerPw()">
-    <div id="engineerPwError" style="font-size:0.72rem;color:var(--danger);display:none;">密碼錯誤，請再試一次</div>
-    <div style="display:flex;gap:8px;">
-      <button onclick="cancelEngineerPw()" style="flex:1;padding:9px;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:10px;color:var(--muted);cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:0.88rem;letter-spacing:0.06em;">取消</button>
-      <button onclick="confirmEngineerPw()" style="flex:1;padding:9px;background:rgba(255,94,122,0.1);border:1px solid rgba(255,94,122,0.3);border-radius:10px;color:var(--danger);cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:0.88rem;font-weight:700;letter-spacing:0.06em;">確認</button>
-    </div>
-  </div>
-</div>
 
 <div id="feedbackOverlay" onclick="if(event.target===this)this.classList.remove('show')">
   <div id="feedbackBox" style="position:relative;">
@@ -7499,7 +7119,7 @@ document.getElementById('searchInput').addEventListener('input', function(e) {
       </div>
     </div>
 
-    <button class="cc-submit" id="ccSubmitBtn" onclick="submitCommunityCombo()">寫入天梯資料庫 →</button>
+<button class="cc-submit" id="ccSubmitBtn" onclick="submitCommunityCombo()">寫入天梯資料庫 →</button>
     <div id="ccMsg"></div>
   </div>
 </div>
