@@ -2460,7 +2460,7 @@ function parseCSV(str) {
 }
 
 async function loadData(force = false) {
-  const cachedDB = localStorage.getItem('bey_db_v2');
+  const cachedDB = localStorage.getItem('bey_db_v3');
   const cachedIMG = localStorage.getItem('bey_img_v2');
   const cachedPartsIMG = localStorage.getItem('bey_parts_img_v2');
   const cachedPartsTier = localStorage.getItem('bey_parts_tier_v1');
@@ -2483,7 +2483,7 @@ async function loadData(force = false) {
       const msg = force ? "🔄 強制同步最新資料中..." : "⚙️ 初次載入天梯資料中...";
       document.getElementById("main").innerHTML = `<div style="text-align:center; padding:80px; color:#99ff00; font-weight:bold; font-size:1.0rem;">${msg}</div>`;
       if (force) {
-          localStorage.removeItem('bey_db_v2');
+          localStorage.removeItem('bey_db_v3');
           localStorage.removeItem('bey_img_v2');
           localStorage.removeItem('bey_parts_img_v2');
           localStorage.removeItem('bey_parts_tier_v1');
@@ -2718,6 +2718,7 @@ function applyTierLocally(id, cat, newTier) {
   const entry = DB.find(x => x.id === id && x.cat === cat);
   if (entry) {
     entry.tier = newTier;
+    if (['ratchet','bit','assist'].includes(cat)) entry.buy = getBuyRec(newTier);
     if (cat === 'ratchet' || cat === 'bit') {
       PARTS_TIER[`${id}_${cat}`] = newTier;
       DB.filter(x => x.cat === 'blade').forEach(b => {
@@ -2956,6 +2957,18 @@ function processData(dataMain, dataParts, latestDate) {
   IMG = {};
   PARTS_IMG = {};
   PARTS_TIER = {};
+  const partAggregator = Object.create(null);
+  function ensurePart(id, cat, rank) {
+      const key = id + '_' + cat;
+      const tier = rank || '-';
+      if (!partAggregator[key]) {
+          partAggregator[key] = {
+              id, name:id, cat, type:cat, tier, buy:getBuyRec(tier),
+              source:cat === 'assist' ? '輔助戰刃' : '獨立零件', products:[]
+          };
+      }
+      return partAggregator[key];
+  }
   
   if (dataParts && dataParts.length > 0) {
       let headRow = dataParts[0].map(h => (h||"").trim().toLowerCase());
@@ -2978,11 +2991,13 @@ function processData(dataMain, dataParts, latestDate) {
           const pTier = row[idxTier] ? row[idxTier].trim() : "";
 
           if (pid && pImg)            PARTS_IMG[pid] = pImg;
-          if (pid && pCat && pTier)   PARTS_TIER[`${pid}_${pCat}`] = pTier;
+          if (pid && ['ratchet','bit','assist'].includes(pCat)) {
+              PARTS_TIER[`${pid}_${pCat}`] = pTier || '-';
+              ensurePart(pid, pCat, pTier);
+          }
       }
   }
   
-  const partAggregator = {};
   const mainHead = (dataMain[0] || []).map(h => (h || "").trim().toLowerCase());
   const idxTopWeight = mainHead.findIndex(h =>
     h.includes("頂重") || h.includes("高重") || h.includes("top_weight") || h.includes("top weight")
@@ -3042,52 +3057,21 @@ function processData(dataMain, dataParts, latestDate) {
           DB.push(bladeObj);
       }
 
-      if (ratchet && ratchetTier) {
-          if (!partAggregator[ratchet]) {
-              partAggregator[ratchet] = {
-                  id: ratchet, name: ratchet, cat: "ratchet", type: "ratchet",
-                  tier: ratchetTier,
-                  buy: getBuyRec(ratchetTier),
-                  source: "獨立零件",
-                  products: []
-              };
-          }
-          partAggregator[ratchet].products.push(bladeObj);
-      }
-
-      if (bit && bitTier) {
-          if (!partAggregator[bit]) {
-              partAggregator[bit] = {
-                  id: bit, name: bit, cat: "bit", type: "bit",
-                  tier: bitTier,
-                  buy: getBuyRec(bitTier),
-                  source: "獨立零件",
-                  products: []
-              };
-          }
-          partAggregator[bit].products.push(bladeObj);
-      }
-
-      if (assistBlade) {
-          const assistId = "輔助" + assistBlade;
-          const assistKey = "assist_" + assistBlade;
-          if (!partAggregator[assistKey]) {
-              const aTier = PARTS_TIER[`${assistId}_assist`] || "-";
-              partAggregator[assistKey] = {
-                  id: assistId, name: assistId, cat: "assist", type: "assist",
-                  tier: aTier,
-                  buy: "no",
-                  source: "輔助戰刃",
-                  products: []
-              };
-          }
-          partAggregator[assistKey].products.push(bladeObj);
+      for (const [pid, category, rank] of [
+          [ratchet, 'ratchet', ratchetTier],
+          [bit, 'bit', bitTier],
+          [assistBlade && '輔助' + assistBlade, 'assist', assistTier]
+      ]) {
+          if (!pid) continue;
+          const part = ensurePart(pid, category, rank);
+          part.products.push(bladeObj);
       }
   }
 
   Object.values(partAggregator).forEach(p => DB.push(p));
 
-  localStorage.setItem('bey_db_v2', JSON.stringify(DB));
+  localStorage.removeItem('bey_db_v2');
+  localStorage.setItem('bey_db_v3', JSON.stringify(DB));
   localStorage.setItem('bey_img_v2', JSON.stringify(IMG));
   localStorage.setItem('bey_parts_img_v2', JSON.stringify(PARTS_IMG));
   localStorage.setItem('bey_parts_tier_v1', JSON.stringify(PARTS_TIER));
@@ -3102,6 +3086,7 @@ function processData(dataMain, dataParts, latestDate) {
 }
 
 function getBuyRec(t) {
+    if (!t || t === '-') return 'unrated';
     if (["X", "S+", "S", "A+", "A"].includes(t)) return "yes";
     if (["B+", "B"].includes(t)) return "maybe";
     return "no";
@@ -3149,8 +3134,8 @@ const TIER_COLORS = {
 
 const TYPE_LABELS = {attack:"攻擊",stamina:"耐久",defense:"防禦",balance:"均衡",special:"特殊",ratchet:"固鎖",bit:"軸心"};
 const TYPE_CLASSES = {attack:"tp-attack",stamina:"tp-stamina",defense:"tp-defense",balance:"tp-balance",special:"tp-special",ratchet:"tp-ratchet",bit:"tp-bit"};
-const BUY_LABELS = {yes:"✅ 推薦購買",maybe:"⚠️ 視情況",no:"❌ 不推薦"};
-const BUY_DESCS  = {yes:"競技表現優秀，值得投資",maybe:"有一定實用性，視預算考慮",no:"競技環境中表現偏弱，建議跳過"};
+const BUY_LABELS = {yes:"✅ 推薦購買",maybe:"⚠️ 視情況",no:"❌ 不推薦",unrated:"購買建議：-"};
+const BUY_DESCS  = {yes:"競技表現優秀，值得投資",maybe:"有一定實用性，視預算考慮",no:"競技環境中表現偏弱，建議跳過",unrated:""};
 const CAT_LABELS = {all:"全部 All",blade:"戰刃 Blade",ratchet:"固鎖 Ratchet",bit:"軸心 Bit"};
 
 let activeCategory = "all";
@@ -6799,7 +6784,7 @@ async function applyUpdate() {
   } catch(e) {}
 
   // 清除所有資料快取，強制重新抓取最新內容
-  localStorage.removeItem('bey_db_v2');
+  localStorage.removeItem('bey_db_v3');
   localStorage.removeItem('bey_img_v2');
   localStorage.removeItem('bey_parts_img_v2');
   localStorage.removeItem('bey_parts_tier_v1');
