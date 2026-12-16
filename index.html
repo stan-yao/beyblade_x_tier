@@ -1569,34 +1569,6 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 .part-link { border-radius: 4px; padding: 1px 3px; transition: background 0.15s, color 0.15s; }
 .part-link[onclick]:hover { background: rgba(18,239,206,0.15); color: var(--accent); }
 
-/* ── 版本更新提示 Banner ── */
-#updateBanner {
-  display: none;
-  position: fixed; top: 0; left: 0; right: 0; z-index: 99999;
-  padding: 10px 16px calc(10px + env(safe-area-inset-top));
-  background: rgba(18,239,206,0.95);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-  animation: updateBannerSlideDown 0.4s cubic-bezier(0.22,1,0.36,1);
-}
-#updateBanner.show { display: block; }
-@keyframes updateBannerSlideDown {
-  from { transform: translateY(-100%); opacity: 0; }
-  to   { transform: translateY(0);     opacity: 1; }
-}
-#updateBanner .ub-inner {
-  display: flex; align-items: center; justify-content: center; gap: 10px;
-  max-width: 480px; margin: 0 auto;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 0.85rem; font-weight: 700; letter-spacing: 0.02em;
-  color: #06120f; text-align: center;
-}
-#updateBanner .ub-btn {
-  background: rgba(6,18,15,0.15); border: 1px solid rgba(6,18,15,0.3);
-  border-radius: 999px; padding: 4px 14px;
-  font-size: 0.78rem; font-weight: 700; cursor: pointer;
-  color: #06120f; flex-shrink: 0;
-}
 
 /* ══════════════ 計分器頁面 ══════════════ */
 .scorer-page {
@@ -1976,14 +1948,6 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 </head>
 <body>
 
-<!-- 版本更新提示 Banner -->
-<div id="updateBanner">
-  <div class="ub-inner">
-    <span>有新版資料</span>
-    <button class="ub-btn" onclick="applyUpdate()">立即更新</button>
-    <button class="ub-btn" onclick="document.getElementById('updateBanner').classList.remove('show')">稍後</button>
-  </div>
-</div>
 
 <!-- Splash 載入畫面：放在最前面，DOM parse 到這裡就立刻顯示 -->
 <div id="splashScreen">
@@ -2081,7 +2045,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 <link rel="stylesheet" href="collection.css">
 <script src="storage.js"></script>
 <script src="collection.js"></script>
-<script src="updates.js"></script>
+<script src="updates.js?v=20261217"></script>
 <script src="sharing.js"></script>
 
 <div class="float-island" id="floatIsland">

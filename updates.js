@@ -43,6 +43,31 @@ function useSnapshot(snapshot){
   loadComboStats(snapshot.combos);
   activeSnapshot=snapshot;
 }
+let refreshTimer, lastInteraction=0;
+for(const event of ['scroll','pointerdown','keydown','input']){
+  window.addEventListener(event,()=>{lastInteraction=Date.now()},{passive:true,capture:true});
+}
+function applyWhenIdle(){
+  clearTimeout(refreshTimer);
+  if(!pendingSnapshot||document.hidden) return;
+  const next=pendingSnapshot;
+  if(next.main===activeSnapshot.main && next.parts===activeSnapshot.parts &&
+     next.variants===activeSnapshot.variants){
+    loadComboStats(next.combos);
+    activeSnapshot=next;
+  }else{
+    // Keep the catalog stable while a detail or editor holds references to it.
+    if(Date.now()-lastInteraction<1200 || document.querySelector(
+      'dialog[open],.vault-page.active,.share-page.active,.scorer-page.active,#simulatorPage.active,#main :focus-visible,#main :active')){
+      refreshTimer=setTimeout(applyWhenIdle,1500);
+      return;
+    }
+    const top=scrollY;
+    useSnapshot(next);
+    if(scrollY!==top) window.scrollTo({top,behavior:'instant'});
+  }
+  pendingSnapshot=null;
+}
 async function checkForUpdate(){
   if(!activeSnapshot||checking||document.hidden) return;
   checking=true;
@@ -52,19 +77,8 @@ async function checkForUpdate(){
     const changed=Object.keys(next).some(k=>next[k]!==activeSnapshot[k]);
     if(changed||pendingSnapshot) cacheSnapshot(next);
     pendingSnapshot=changed?next:null;
-    document.getElementById('updateBanner').classList.toggle('show',changed);
+    applyWhenIdle();
   }catch{}finally{checking=false}
-}
-function applyUpdate(){
-  if(!pendingSnapshot) return;
-  try{
-    localStorage.setItem(snapshotKey,JSON.stringify(pendingSnapshot));
-    location.reload();
-  }catch{
-    useSnapshot(pendingSnapshot);
-    pendingSnapshot=null;
-    document.getElementById('updateBanner').classList.remove('show');
-  }
 }
 async function startCatalog(){
   try{
@@ -87,6 +101,7 @@ async function startCatalog(){
   }
   try{loadInventory()}catch(e){console.warn('保留原存檔，未完成庫存轉換',e)}
   document.addEventListener('visibilitychange',()=>{
+    applyWhenIdle();
     if(Date.now()-checkedAt>5*60*1000) checkForUpdate();
   });
   window.addEventListener('online',checkForUpdate);
