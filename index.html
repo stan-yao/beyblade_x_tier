@@ -2609,7 +2609,7 @@ function calculateBuyRec(bladeT, ratchetT, bitT, assistT) {
     if (bitScore !== undefined) { totalScore += bitScore * 1; totalWeight += 1; }
     if (aScore   !== undefined) { totalScore += aScore   * 1; totalWeight += 1; }
 
-    if (totalWeight === 0) return "no";
+    if (totalWeight === 0) return "unrated";
 
     let avg = totalScore / totalWeight;
     if (avg >= 60) return "yes";
@@ -3323,7 +3323,7 @@ function openModal(d, fromBladeId) {
           </div>
         </div>
       </div>
-      <div class="buy-rec ${d.buy}">${BUY_LABELS[d.buy]}<span>${BUY_DESCS[d.buy]}</span></div>
+      <div class="buy-rec ${d.buy}">${d.cat === "blade" && d.buy === "unrated" ? "尚未評級" : BUY_LABELS[d.buy]}<span>${BUY_DESCS[d.buy]}</span></div>
       ${sourceRowHtml}
       ${detailsHtml}
       ${(d.cat === 'ratchet' || d.cat === 'bit' || d.cat === 'assist') ? `
